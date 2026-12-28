@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patanjali Yoga Darshana · पातञ्जलयोगदर्शनम् — Shubham Kumar Singh</title>
+  <meta name="description" content="Patanjali Yoga Darshana — Audio-visual library of all 195 Yoga Sutras across 4 Padas in 9 Indian scripts and 32 languages, curated by Shubham Kumar Singh, Assistant Professor, S-VYASA Deemed to be University.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Lato:wght@400;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #faf8f2;
+      --paper-2: #f4efe2;
+      --card: #fdfbf6;
+      --card-hover: #fffdf8;
+      --ink: #22231e;
+      --muted: #5a594f;
+      --rule: #ded7c6;
+      --rust: #8f4726;
+      --rust-soft: #f3e6da;
+      --forest: #202d25;
+      --forest-2: #242d28;
+      --gold-soft: #f0d5a0;
+      --serif: "Baskervville", Georgia, "Times New Roman", serif;
+      --sans: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --deva: "Noto Serif Devanagari", "Kohinoor Devanagari", serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --max: 1180px;
+      --sutra-scale: 1;
+    }
+    body.dark {
+      --paper: #161b18;
+      --paper-2: #1c231f;
+      --card: #1f2722;
+      --card-hover: #253029;
+      --ink: #f1ede2;
+      --muted: #b3b0a2;
+      --rule: #323e37;
+      --rust: #e2a274;
+      --rust-soft: #2e251d;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15.5px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
+    button { font-family: inherit; cursor: pointer; }
+    .wrap { width: min(var(--max), calc(100% - 36px)); margin-inline: auto; }
+
+    /* Masthead */
+    .masthead { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+    .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 11px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font: 400 22px/1 var(--serif); letter-spacing: -.015em; }
+    .brand .wheel { color: var(--rust); font-size: 20px; }
+    nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    nav a { color: var(--ink); text-decoration: none; font-size: 13.5px; opacity: .88; }
+    nav a:hover { color: var(--rust); opacity: 1; }
+    nav a.github { padding-left: 12px; border-left: 1px solid var(--rule); color: var(--muted); }
+    .nav-pill { border: 1px solid var(--rule); background: var(--card); color: var(--ink); padding: 4px 10px; border-radius: 3px; font-size: 12.5px; }
+    .nav-pill:hover { border-color: var(--rust); }
+
+    /* Hero Banner */
+    .library-hero { position: relative; isolation: isolate; overflow: hidden; background: #202d25; color: #fff8e3; }
+    .library-hero > img { position: absolute; z-index: -2; right: 0; top: 0; width: 72%; height: 100%; object-fit: cover; object-position: 62% 52%; }
+    .hero-panel { background: linear-gradient(90deg, #202d25 18%, rgba(32,45,37,.97) 34%, rgba(32,45,37,.84) 46%, rgba(32,45,37,.24) 68%, transparent 88%); }
+    .hero-panel .wrap { padding-block: clamp(36px, 4.4vw, 66px); display: flex; justify-content: space-between; align-items: flex-start; gap: 28px; flex-wrap: wrap; }
+    .hero-left { flex: 1 1 420px; min-width: 0; }
+    .hero-sanskrit { color: #dfcba4; letter-spacing: .04em; font: 500 clamp(17px, 1.5vw, 22px)/1.4 var(--deva); margin: 0; }
+    .library-hero h1 { margin: 10px 0 16px; font-size: clamp(46px, 5.4vw, 80px); line-height: .96; letter-spacing: -.04em; }
+    .library-hero h1 em { color: var(--gold-soft); font-weight: inherit; font-style: italic; }
+    .hero-summary { max-width: 46ch; color: #f5efdf; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.55; margin: 0; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; align-items: center; }
+    .library-action { display: inline-flex; gap: 10px; align-items: center; padding: 10px 18px; background: #f1dfb6; color: #202d25; text-decoration: none; font-weight: 700; border-radius: 3px; border: 1px solid #f1dfb6; font-size: 14px; }
+    .library-action:hover { background: #fff0ce; }
+    .library-action.ghost { background: rgba(32,45,37,.72); color: #f5efdf; border-color: rgba(240,213,160,.45); }
+    .library-action.ghost:hover { background: rgba(45,63,52,.92); border-color: #f0d5a0; }
+
+    /* Top-Right Curator Plaque */
+    .hero-creator { flex: 0 1 auto; text-align: right; background: rgba(22, 33, 27, 0.80); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(241, 223, 182, 0.42); border-right: 4px solid #f1dfb6; border-radius: 4px; padding: 18px 24px; max-width: 500px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.30); }
+    .hero-creator-label { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #dfcba4; margin: 0 0 6px; }
+    .hero-creator-name { font-family: var(--serif); font-size: clamp(24px, 2.5vw, 38px); font-weight: 700; line-height: 1.08; letter-spacing: .01em; color: #fff8e3; margin: 0 0 8px; }
+    .hero-creator-role { font-size: clamp(16px, 1.35vw, 21px); font-weight: 700; color: #f1dfb6; letter-spacing: .02em; margin: 0 0 5px; }
+    .hero-creator-affil { font-size: clamp(12.5px, 0.95vw, 14px); color: #ebe2cc; line-height: 1.45; margin: 0; }
+    @media (max-width: 860px) { .hero-creator { text-align: left; border-right: 1px solid rgba(241, 223, 182, 0.42); border-left: 4px solid #f1dfb6; width: 100%; max-width: none; } }
+
+    /* Four Padas Shelf (2x2 stitched folio cards) */
+    .shelf { padding-block: 38px 40px; }
+    .shelf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 18px; flex-wrap: wrap; }
+    h2 { font-size: clamp(30px, 2.8vw, 42px); letter-spacing: -.04em; }
+    .shelf-sub { color: var(--muted); font-size: 14px; }
+    .collection-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 720px) { .collection-grid { grid-template-columns: 1fr; } }
+    .collection-card { color: var(--ink); text-decoration: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 18px 18px; background: var(--card); border: 1px solid var(--rule); box-shadow: 0 2px 0 rgba(166,154,122,.28); transition: background .18s, border-color .18s, transform .15s; text-align: left; width: 100%; }
+    .collection-card:hover, .collection-card.active { background: var(--card-hover); border-color: var(--rust); transform: translateY(-1px); }
+    .folio { --cloth: #754631; display: inline-grid; align-items: center; justify-content: center; width: 56px; height: 82px; position: relative; color: #f8e7bd; background: linear-gradient(90deg, #201a194f 0 5%, #ffffff21 6%, transparent 10% 93%, #0002 99%), var(--cloth); border-radius: 2px 4px 3px 2px; box-shadow: 2px 2px 0 #cdbf9c, 3px 3px 0 #ddd2b8; font: 500 22px/1.2 var(--deva); }
+    body.dark .folio { box-shadow: 2px 2px 0 #101512, 3px 3px 0 #2b342e; }
+    .col-sa { font: 500 13px/1.3 var(--deva); color: var(--rust); display: block; }
+    .col-title { font: 400 24px/1.15 var(--serif); display: block; margin: 2px 0 4px; }
+    .col-meta { font-size: 13px; color: var(--muted); display: block; }
+    .col-arrow { color: var(--rust); font-size: 16px; opacity: .7; }
+
+    /* Audio-Visual Reader Layout */
+    .reader-section { padding-block: 10px 54px; border-top: 1px solid var(--rule); }
+    .reading-layout { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 22px; }
+    @media (max-width: 960px) { .reading-layout { grid-template-columns: 1fr; } }
+    .reader-tools { position: sticky; top: 68px; background: var(--card); border: 1px solid var(--rule); padding: 18px; border-radius: 4px; display: flex; flex-direction: column; gap: 15px; }
+    @media (max-width: 960px) { .reader-tools { position: static; } }
+    .tool-group label { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin-bottom: 6px; }
+    .tool-select, .tool-input { width: 100%; padding: 8px 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 3px; font-size: 13.5px; }
+    .audio-box { background: var(--forest); color: #f6eedc; padding: 14px; border-radius: 4px; }
+    .audio-box .tool-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-soft); font-weight: 700; }
+    .audio-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+    .btn-sm { padding: 6px 11px; border-radius: 3px; border: 1px solid rgba(240,213,160,.4); background: rgba(255,255,255,.08); color: #fff8e3; font-size: 12.5px; font-weight: 700; }
+    .btn-sm.primary { background: #f1dfb6; color: #202d25; border-color: #f1dfb6; }
+    .btn-sm:hover { opacity: .92; }
+    .btn-paper { padding: 6px 11px; border-radius: 3px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font-size: 12.5px; }
+    .btn-paper:hover { border-color: var(--rust); color: var(--rust); }
+    #wave-canvas { width: 100%; height: 54px; display: block; border-radius: 3px; background: rgba(0,0,0,.22); margin-top: 8px; }
+
+    /* Sutra Cards */
+    .reader-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+    .reader-pada-crux { background: var(--paper-2); border-left: 3px solid var(--rust); padding: 12px 16px; margin-bottom: 18px; font-size: 14.5px; color: var(--ink); }
+    .sutra-list { display: flex; flex-direction: column; gap: 14px; }
+    .sutra-card { background: var(--card); border: 1px solid var(--rule); padding: 18px 20px; border-radius: 4px; transition: border-color .15s; }
+    .sutra-card.speaking { border-color: var(--rust); box-shadow: 0 0 0 2px color-mix(in srgb, var(--rust) 22%, transparent); }
+    .sutra-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .sutra-ref { font: 700 12px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--rust); background: var(--rust-soft); padding: 4px 9px; border-radius: 2px; }
+    .sutra-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .sutra-dev { font-family: var(--deva); font-size: calc(23px * var(--sutra-scale)); line-height: 1.55; color: var(--ink); margin: 4px 0 6px; }
+    .sutra-iast { font-family: var(--serif); font-style: italic; font-size: calc(15.5px * var(--sutra-scale)); color: var(--muted); margin: 0 0 10px; }
+    .sutra-en { font-size: calc(15.5px * var(--sutra-scale)); line-height: 1.62; color: var(--ink); margin: 0; }
+    .sutra-tr { margin-top: 10px; padding: 10px 12px; background: var(--paper-2); border-radius: 3px; font-size: 14.5px; display: none; }
+    .sutra-tr.visible { display: block; }
+
+    /* Crux & Ashtanga Section */
+    .crux-section { padding-block: 46px; background: var(--paper-2); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .crux-box { background: var(--card); border: 1px solid var(--rule); padding: 22px 24px; border-radius: 4px; margin-top: 16px; }
+    .crux-essence { font-family: var(--serif); font-size: clamp(18px, 1.6vw, 22px); line-height: 1.6; color: var(--ink); margin: 10px 0 0; }
+    .limbs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+    @media (max-width: 900px) { .limbs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .limbs-grid { grid-template-columns: 1fr; } }
+    .limb-card { background: var(--card); border: 1px solid var(--rule); padding: 14px 15px; border-radius: 3px; }
+    .limb-num { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--rust); }
+    .limb-title { font: 400 19px/1.2 var(--serif); margin: 4px 0 4px; }
+    .limb-sa { font-family: var(--deva); font-size: 13px; color: var(--muted); margin-left: 6px; }
+    .limb-desc { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.45; }
+
+    /* Dark Forest Playground */
+    .playground { background: var(--forest-2); color: #f4eedf; padding-block: 48px; }
+    .playground h2 { color: #fff8e3; }
+    .pg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 18px; }
+    @media (max-width: 820px) { .pg-grid { grid-template-columns: 1fr; } }
+    .pg-card { background: rgba(0,0,0,.26); border: 1px solid rgba(240,213,160,.22); border-radius: 4px; padding: 18px; }
+    .pg-pre { font: 400 12.5px/1.55 var(--mono); color: #e8e0cc; overflow-x: auto; white-space: pre-wrap; margin: 12px 0 0; max-height: 290px; }
+
+    /* Search Section */
+    .search-section { padding-block: 46px; }
+    .search-bar { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .search-bar input { flex: 1 1 280px; padding: 10px 14px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); border-radius: 3px; font-size: 15px; }
+    .search-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+    @media (max-width: 760px) { .search-results { grid-template-columns: 1fr; } }
+    .hit-card { background: var(--card); border: 1px solid var(--rule); padding: 14px 16px; border-radius: 3px; text-align: left; }
+    .hit-card:hover { border-color: var(--rust); }
+
+    /* Contemplative Focus Modal */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(16, 23, 19, 0.90); display: none; align-items: center; justify-content: center; padding: 24px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { width: min(760px, 100%); background: #1e2a23; color: #fff8e3; border: 1px solid rgba(241,223,182,.35); border-radius: 6px; padding: 34px 32px; text-align: center; position: relative; }
+    .modal-close { position: absolute; top: 14px; right: 16px; background: transparent; border: 1px solid rgba(241,223,182,.35); color: #f1dfb6; padding: 4px 10px; border-radius: 3px; }
+    .modal-dev { font-family: var(--deva); font-size: clamp(26px, 3.2vw, 40px); line-height: 1.5; color: #fff8e3; margin: 18px 0 10px; }
+    .modal-iast { font-family: var(--serif); font-style: italic; font-size: 19px; color: #f0d5a0; margin: 0 0 16px; }
+    .modal-en { font-size: 17px; line-height: 1.65; color: #ece5d2; margin: 0 0 22px; }
+
+    footer { border-top: 1px solid var(--rule); padding-block: 26px; color: var(--muted); font-size: 13.5px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .toast { position: fixed; bottom: 22px; right: 22px; z-index: 100; background: var(--forest); color: #fff8e3; border: 1px solid rgba(241,223,182,.45); padding: 9px 15px; border-radius: 4px; font-size: 13.5px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap nav-row">
+      <a class="brand" href="#top"><span class="wheel" aria-hidden="true">☸︎</span> Patanjali Yoga Darshana</a>
+      <nav aria-label="Main navigation">
+        <a href="#collections">Four Padas</a>
+        <a href="#reader">Audio-Visual Reader</a>
+        <a href="#crux">Crux (32 Lang)</a>
+        <a href="#playground">Playground</a>
+        <a href="#search-section">Search</a>
+        <select id="global-lang" class="nav-pill" aria-label="Active language (32 languages)"></select>
+        <button type="button" id="theme-toggle" class="nav-pill">Dark</button>
+        <a class="github" href="https://github.com/skrssixteen/patanjali-yoga-darshana" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="library-hero" aria-labelledby="hero-title">
+      <img src="assets/hero.jpg" width="1280" height="720" alt="Yogic sages in meditation and palm-leaf study beneath a sacred banyan tree beside a tranquil Himalayan river at sunrise.">
+      <div class="hero-panel">
+        <div class="wrap">
+          <div class="hero-left">
+            <p lang="sa" class="hero-sanskrit">पातञ्जलयोगदर्शनम्</p>
+            <h1 id="hero-title">Patanjali<br><em>Yoga Darshana</em></h1>
+            <p class="hero-summary">Read and listen to all 195 classical Yoga Sutras of Maharishi Patanjali across all Four Padas — Samadhi, Sadhana, Vibhuti, and Kaivalya — with sacred Tanpura audio, recitation, 9 Indian scripts, and 32 languages.</p>
+            <div class="hero-btns">
+              <a class="library-action" href="#collections">Browse 4 Padas ↓</a>
+              <button type="button" id="hero-tanpura-btn" class="library-action ghost">♫ Start Sacred Tanpura</button>
+            </div>
+          </div>
+          <aside class="hero-creator" aria-label="Curator and designation">
+            <p class="hero-creator-label">Curated &amp; Presented By</p>
+            <p class="hero-creator-name">Shubham Kumar Singh</p>
+            <p class="hero-creator-role">Assistant Professor</p>
+            <p class="hero-creator-affil">Department of Science &amp; Humanities · S-VYASA Deemed to be University</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="collections" class="shelf">
+      <div class="wrap">
+        <div class="shelf-head">
+          <h2>The Four Padas</h2>
+          <span class="shelf-sub">195 Classical Yoga Sutras · Click any Pada to open in the Audio-Visual Reader</span>
+        </div>
+        <div id="collection-grid" class="collection-grid"></div>
+      </div>
+    </section>
+
+    <section id="reader" class="reader-section">
+      <div class="wrap">
+        <div class="reading-layout">
+          <aside class="reader-tools" aria-label="Audio-Visual Reader Controls">
+            <div class="tool-group">
+              <label for="pada-select">Active Pada</label>
+              <select id="pada-select" class="tool-select"></select>
+            </div>
+            <div class="tool-group">
+              <label for="script-select">Indian Script (9 Scripts)</label>
+              <select id="script-select" class="tool-select">
+                <option value="devanagari">Devanagari (देवनागरी)</option>
+                <option value="bengali">Bengali / Assamese (বাংলা)</option>
+                <option value="gujarati">Gujarati (ગુજરાતી)</option>
+                <option value="gurmukhi">Gurmukhi (ਗੁਰਮੁਖੀ)</option>
+                <option value="odia">Odia (ଓଡ଼ିଆ)</option>
+                <option value="tamil">Tamil (தமிழ்)</option>
+                <option value="telugu">Telugu (తెలుగు)</option>
+                <option value="kannada">Kannada (ಕನ್ನಡ)</option>
+                <option value="malayalam">Malayalam (മലയാളം)</option>
+              </select>
+            </div>
+            <div class="tool-group">
+              <label for="sutra-jump">Jump to Sutra (e.g. 1.2, 2.46)</label>
+              <div style="display:flex;gap:6px;">
+                <input id="sutra-jump" class="tool-input" placeholder="1.2">
+                <button type="button" id="jump-btn" class="btn-paper">Go</button>
+              </div>
+            </div>
+            <div class="tool-group">
+              <label for="font-slider">Sutra Text Size</label>
+              <input id="font-slider" type="range" min="0.85" max="1.45" step="0.05" value="1" style="width:100%;">
+            </div>
+            <div class="audio-box">
+              <div class="tool-head">
+                <span>Sacred Tanpura &amp; Recitation</span>
+                <span id="tanpura-status">Off</span>
+              </div>
+              <div class="audio-row">
+                <button type="button" id="tanpura-toggle" class="btn-sm primary">♫ Start Tanpura</button>
+                <select id="shruti-select" class="btn-sm" aria-label="Shruti pitch">
+                  <option value="130.81">Shruti C</option>
+                  <option value="138.59" selected>Shruti C#</option>
+                  <option value="146.83">Shruti D</option>
+                  <option value="164.81">Shruti E</option>
+                  <option value="174.61">Shruti F</option>
+                  <option value="196.00">Shruti G</option>
+                </select>
+              </div>
+              <div class="audio-row">
+                <label for="tanpura-vol" style="font-size:11.5px;color:#dfcba4;">Drone Vol</label>
+                <input id="tanpura-vol" type="range" min="0.02" max="0.35" step="0.01" value="0.14" style="flex:1;">
+              </div>
+              <canvas id="wave-canvas" width="270" height="54" aria-label="Live Tanpura resonance waveform"></canvas>
+              <div class="audio-row" style="margin-top:10px;">
+                <button type="button" id="read-pada-btn" class="btn-sm">▶ Recite Pada</button>
+                <button type="button" id="stop-speech-btn" class="btn-sm">■ Stop</button>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="reader-header">
+              <div>
+                <h2 id="reader-title">Samadhi Pada</h2>
+                <span id="reader-meta" class="shelf-sub">समाधिपादः · 51 sutras · 1.1 – 1.51</span>
+              </div>
+              <button type="button" id="translate-pada-btn" class="btn-paper">Translate visible to active language</button>
+            </div>
+            <div id="reader-crux" class="reader-pada-crux"></div>
+            <div id="sutra-list" class="sutra-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="crux" class="crux-section">
+      <div class="wrap">
+        <div class="shelf-head">
+          <h2>Crux of Patanjali Yoga Darshana (32 Languages)</h2>
+          <span class="shelf-sub">All 22 Scheduled Indian Languages + 10 Major World Languages</span>
+        </div>
+        <div class="crux-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <strong id="crux-lang-badge" style="color:var(--rust);font-size:14px;">English · English</strong>
+            <button type="button" id="speak-crux-btn" class="btn-paper">🔊 Listen to Crux</button>
+          </div>
+          <p id="crux-essence" class="crux-essence"></p>
+        </div>
+        <h3 style="margin-top:28px;font-size:26px;">Ashtanga Yoga — The Eight Limbs</h3>
+        <div id="limbs-grid" class="limbs-grid"></div>
+      </div>
+    </section>
+
+    <section id="playground" class="playground">
+      <div class="wrap">
+        <div class="shelf-head">
+          <h2>JSON &amp; CLI Playground</h2>
+          <span style="color:#dfcba4;font-size:14px;">Query any of the 195 sutras live or run the zero-dependency Python 3 CLI</span>
+        </div>
+        <div class="pg-grid">
+          <div class="pg-card">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <input id="pg-ref" value="1.2" aria-label="Sutra reference" style="padding:7px 10px;border-radius:3px;border:1px solid rgba(240,213,160,.35);background:#17201b;color:#fff8e3;width:110px;">
+              <button type="button" id="pg-run" class="btn-sm primary">Fetch Sutra JSON</button>
+              <button type="button" id="pg-rand" class="btn-sm">Random Sutra</button>
+            </div>
+            <pre id="pg-out" class="pg-pre"></pre>
+          </div>
+          <div class="pg-card">
+            <strong style="color:#f0d5a0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;">Python 3 CLI Examples</strong>
+            <pre class="pg-pre"># Read Yoga Sutra 1.2 in Tamil script
+python3 scripts/yoga_darshana_cli.py read 1.2 --script tamil
+
+# Search across all 195 Yoga Sutras
+python3 scripts/yoga_darshana_cli.py search pranayama
+
+# Display the 32-language Crux in Hindi
+python3 scripts/yoga_darshana_cli.py crux --lang hi
+
+# Contemplate a random Yoga Sutra
+python3 scripts/yoga_darshana_cli.py random</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="search-section" class="search-section">
+      <div class="wrap">
+        <h2>Search All 195 Yoga Sutras</h2>
+        <div class="search-bar">
+          <input id="search-input" type="search" placeholder="Search Devanagari, IAST, or English (e.g. nirodha, asana, pranayama, samadhi, ahimsa)...">
+          <button type="button" id="search-btn" class="library-action">Search</button>
+        </div>
+        <div id="search-results" class="search-results"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="focus-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-ref">
+    <div class="modal-box">
+      <button type="button" id="modal-close" class="modal-close">✕ Close</button>
+      <span id="modal-ref" class="sutra-ref">YS 1.2</span>
+      <p id="modal-dev" class="modal-dev"></p>
+      <p id="modal-iast" class="modal-iast"></p>
+      <p id="modal-en" class="modal-en"></p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" id="modal-listen" class="btn-sm primary">🔊 Recite Sutra</button>
+        <button type="button" id="modal-tanpura" class="btn-sm">♫ Toggle Tanpura</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span><strong>Patanjali Yoga Darshana</strong> (पातञ्जलयोगदर्शनम्) · Curated by <strong>Shubham Kumar Singh</strong>, Assistant Professor, Dept. of Science &amp; Humanities, S-VYASA Deemed to be University.</span>
+      <span>195 Classical Yoga Sutras · 9 Indian Scripts · 32 Languages · MIT License</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const YOGA_DATA = {"title":"Patanjali Yoga Darshana","sa":"पातञ्जलयोगदर्शनम्","author":"Maharishi Patanjali","curator":{"name":"Shubham Kumar Singh","designation":"Assistant Professor","affiliation":"Department of Science & Humanities, S-VYASA Deemed to be University"},"total_sutras":195,"source":"HimanshuMohanty-Git24/visvarupa (MIT License; Swami Vivekananda English translation)","sections":[{"id":"samadhi","num":1,"title":"Samadhi Pada","sa":"समाधिपादः","glyph":"स","cloth":"#754631","range":"1.1 – 1.51","theme":"On Contemplation & Absorption","crux":"Defines Yoga as the stilling of mind-fluctuations (chitta-vritti-nirodha), achieved through sustained practice (abhyasa) and dispassion (vairagya), and maps the progressive stages of meditative absorption (samadhi) and devotion to Ishvara (Om).","count":51,"m":[["1.1","अथ योगानुशासनम्","atha yogānuśāsanam","Now concentration is explained."],["1.2","योगश्चित्तवृत्तिनिरोधः","yogaścittavṛttinirodhaḥ","Yoga is restraining the mind-stuff (Chitta) from taking various forms (Vrittis)."],["1.3","तदा द्रष्टुः स्वरूपेऽवस्थानम्","tadā draṣṭuḥ svarūpe'vasthānam","At that time (After all waves have finished. This is nothing to take with concentration)the seer (Purusha) rests in his own (unmodified) state."],["1.4","वृत्तिसारूप्यं इतरत्र","vṛttisārūpyaṃ itaratra","At other times (other than that of concentration) the seer is identified with the modifications."],["1.5","वृत्तयः पञ्चतय्यः क्लिष्टा अक्लिष्टाः","vṛttayaḥ pañcatayyaḥ kliṣṭā akliṣṭāḥ","There are five classes of modifications, (some) painful and (others) not painful."],["1.6","प्रमाणविपर्ययविकल्पनिद्रास्मृतयः","pramāṇaviparyayavikalpanidrāsmṛtayaḥ","(These are) right knowledge, indiscrimination, verbal delusion, sleep, and memory."],["1.7","प्रत्यक्षानुमानागमाः प्रमाणानि","pratyakṣānumānāgamāḥ pramāṇāni","Direct perception, inference, and competent evidence are proofs."],["1.8","विपर्ययो मिथ्याज्ञानम् अतद्रूपप्रतिष्ठं","viparyayo mithyājñānam atadrūpapratiṣṭhaṃ","Indiscrimination is false knowledge not established in real nature."],["1.9","शब्दज्ञानानुपाती वस्तुशून्यो विकल्पाः","śabdajñānānupātī vastuśūnyo vikalpāḥ","Verbal delusion follows from words having no (corresponding) reality."],["1.10","अभावप्रत्ययालम्बना वृत्तिर्निद्रा","abhāvapratyayālambanā vṛttirnidrā","Sleep is a Vritti which embraces the feeling of voidness."],["1.11","अनुभूतविषयासंप्रमोषः स्मृतिः","anubhūtaviṣayāsaṃpramoṣaḥ smṛtiḥ","Memory is when the (Vrittis of) perceived subjects do not slip away (and through impressions come back to consciousness)."],["1.12","अभ्यासवैराग्याभ्यां तन्निरोधः","abhyāsavairāgyābhyāṃ tannirodhaḥ","Their control is by practice and non-attachment."],["1.13","तत्र स्थितौ यत्नोऽभ्यासः","tatra sthitau yatno'bhyāsaḥ","Continuous struggle to keep them (the Vrittis) perfectly restrained is practice."],["1.14","स  तु   दीर्घकालनैरन्तर्यसत्कारासेवितो दृढभूमिः","sa  tu   dīrghakālanairantaryasatkārāsevito dṛḍhabhūmiḥ","It becomes firmly grounded by long constant efforts with great love (for the end to be attained)."],["1.15","दृष्टानुश्रविकविषयवितृष्णस्य वशीकारसंज्ञा वैराग्यम्","dṛṣṭānuśravikaviṣayavitṛṣṇasya vaśīkārasaṃjñā vairāgyam","That effect which comes to those who have given up their thirst after objects, either seen or heard, and which wills to control the objects, is non-attachment."],["1.16","तत्परं पुरुषख्यातेर्गुणवैतृष्ण्यं","tatparaṃ puruṣakhyāterguṇavaitṛṣṇyaṃ","That is extreme non-attachment which gives up even the qualities, and comes from the knowledge of (the real nature of) the Purusha."],["1.17","वितर्कविचारानन्दास्मितारूपानुगमात्संप्रज्ञातः","vitarkavicārānandāsmitārūpānugamātsaṃprajñātaḥ","The concentration called right knowledge is that which is followed by reasoning, discrimination, bliss, unqualified egoism."],["1.18","विरामप्रत्ययाभ्यासपूर्वः संस्कारशेषोऽन्यः","virāmapratyayābhyāsapūrvaḥ saṃskāraśeṣo'nyaḥ","There is another Samadhi which is attained by the constant practice of cessation of all mental activity, in which the Chitta retains only the unmanifested impressions."],["1.19","भवप्रत्ययो विदेहप्रकृतिलयानां","bhavapratyayo videhaprakṛtilayānāṃ","(This Samadhi when not followed by extreme non-attachment) becomes the cause of the re-manifestation of the gods and of those that become merged in nature."],["1.20","श्रद्धावीर्यस्मृतिसमाधिप्रज्ञापूर्वक इतरेषां","śraddhāvīryasmṛtisamādhiprajñāpūrvaka itareṣāṃ","To others (this Samadhi) comes through faith, energy, memory, concentration, and discrimination of the real."],["1.21","तीव्रसंवेगानां आसन्नः","tīvrasaṃvegānāṃ āsannaḥ","Success is speedy for the extremely energetic."],["1.22","मृदुमध्याधिमात्रत्वात्ततोऽपि विशेषः","mṛdumadhyādhimātratvāttato'pi viśeṣaḥ","The success of Yogis differs according as the means they adopt are mild, medium, or intense."],["1.23","ईश्वरप्रणिधानाद्वा","īśvarapraṇidhānādvā","Or by devotion to Ishvara."],["1.24","क्लेशकर्मविपाकाशयैरपरामृष्टः पुरुषविशेष ईश्वरः","kleśakarmavipākāśayairaparāmṛṣṭaḥ puruṣaviśeṣa īśvaraḥ","Ishvara (the Supreme Ruler) is a special Purusha, untouched by misery, actions, their results, and desires."],["1.25","तत्र निरतिशयं सर्वज्ञबीजं","tatra niratiśayaṃ sarvajñabījaṃ","In Him becomes infinite that all-knowingness which in others is (only) a germ."],["1.26","पूर्वेषां  अपि गुरुः कालेनानवच्छेदात्","pūrveṣāṃ  api guruḥ kālenānavacchedāt","He is the Teacher of even the ancient teachers, being to limited by time."],["1.27","तस्य वाचकः प्रणवः","tasya vācakaḥ praṇavaḥ","His manifesting word is Om."],["1.28","तज्जपस्तदर्थभावनम्","tajjapastadarthabhāvanam","The repetition of this (Om) and meditating on its meaning (is the way)."],["1.29","ततः प्रत्यक्चेतनाधिगमोऽप्यन्तरायाभावश्च","tataḥ pratyakcetanādhigamo'pyantarāyābhāvaśca","From that is gained (the knowledge of) introspection, and the destruction of obstacles."],["1.30","व्याधिस्त्यानसंशयप्रमादालस्याविरतिभ्रान्तिदर्शनालब्धभुउमिकत्वानवस्थितत्वानि चित्तविक्षेपास्. तेऽन्तरायाः","vyādhistyānasaṃśayapramādālasyāviratibhrāntidarśanālabdhabhuumikatvānavasthitatvāni cittavikṣepās. te'ntarāyāḥ","Disease, mental laziness, doubt, lack of enthusiasm, lethargy, clinging to sense-enjoyments, false perception, non-attaining concentration, and falling away from the state when obtained, are the obstructing distractions."],["1.31","दुःखदौर्मनस्याङ्गमेजयत्वश्वासप्रश्वासा विक्षेपसहभुवः","duḥkhadaurmanasyāṅgamejayatvaśvāsapraśvāsā vikṣepasahabhuvaḥ","Grief, mental distress, tremor of the body, irregular breathing, accompany non-retention of concentration."],["1.32","तत्प्रतिषेधार्थं एकतत्त्वाभ्यासः","tatpratiṣedhārthaṃ ekatattvābhyāsaḥ","To remedy this, the practice of one subject (should be made)."],["1.33","मैत्रीकरुणामुदितोपेक्षणांसुखदुःखपुण्यापुण्यविषयाणां भावनातश्चित्तप्रसादनम्","maitrīkaruṇāmuditopekṣaṇāṃsukhaduḥkhapuṇyāpuṇyaviṣayāṇāṃ bhāvanātaścittaprasādanam","Friendship, mercy, gladness, and indifference, being thought of in regard to subjects, happy, unhappy, good, and evil respectively, pacify the Chitta."],["1.34","प्रच्छर्दनविधारणाभ्यां वा प्राणस्य","pracchardanavidhāraṇābhyāṃ vā prāṇasya","By throwing out and restraining the Breath."],["1.35","विषयवती वा प्रवृत्तिरुत्पन्ना मनसः स्थितिनिबन्धनी","viṣayavatī vā pravṛttirutpannā manasaḥ sthitinibandhanī","Those forms of concentration that bring extraordinary sense-perceptions cause perseverance of the mind."],["1.36","विशोका वा ज्योतिष्मती","viśokā vā jyotiṣmatī","Or (by the meditation on) the Effulgent Light, which is beyond all sorrow."],["1.37","वीतरागविषयं वा चित्तं","vītarāgaviṣayaṃ vā cittaṃ","Or (by meditation on) the heart that has given up all attachment to sense-objects."],["1.38","स्वप्ननिद्राज्ञानालम्बनम् वा","svapnanidrājñānālambanam vā","Or by meditating on the knowledge that comes in sleep."],["1.39","यथाभिमतध्यानाद्वा","yathābhimatadhyānādvā","Or by the meditation on anything that appeals to one as good."],["1.40","परमाणुपरममहत्त्वान्तोऽस्य वशीकारः","paramāṇuparamamahattvānto'sya vaśīkāraḥ","The Yogi's mind thus meditating, becomes unobstructed from the atomic to the infinite."],["1.41","क्षीणवृत्तेर्, अभिजातस्येव मणेर्, ग्रहीतृग्रहणग्राह्येषुतत्स्थतदञ्जनतासमापत्तिः","kṣīṇavṛtter, abhijātasyeva maṇer, grahītṛgrahaṇagrāhyeṣutatsthatadañjanatāsamāpattiḥ","The Yogi whose Vrittis have thus become powerless (controlled) obtains in the receiver, (the instrument of) receiving, and the received (the Self, the mind, and external objects), concentratedness and sameness like the crystal (before different coloured objects)."],["1.42","तत्र शब्दार्थज्ञानविकल्पैः संकीर्णा सवितर्का समापत्तिः","tatra śabdārthajñānavikalpaiḥ saṃkīrṇā savitarkā samāpattiḥ","Sound, meaning, and resulting knowledge, being mixed up, is (called) Samadhi with question."],["1.43","स्मृतिपरिशुद्धौ स्वरूपशून्येवार्थमात्रनिर्भासा निर्वितर्का","smṛtipariśuddhau svarūpaśūnyevārthamātranirbhāsā nirvitarkā","The Samadhi called \"without question\" (comes) when the memory is purified, or devoid of qualities, expressing only the meaning (of the meditated object)."],["1.44","एतयैव सविचारा निर्विचारा च सूक्ष्मविषया व्याख्याता","etayaiva savicārā nirvicārā ca sūkṣmaviṣayā vyākhyātā","By this process, (the concentrations) with discrimination and without discrimination, whose objects are finer, are (also) explained."],["1.45","सूक्ष्मविषयत्वं चालिङ्गपर्यवसानम्","sūkṣmaviṣayatvaṃ cāliṅgaparyavasānam","The finer objects end with the Pradhāna."],["1.46","ता एव सबीजः समाधिः","tā eva sabījaḥ samādhiḥ","These concentrations are with seed."],["1.47","निर्विचारवैशारद्येऽध्यात्मप्रसादः","nirvicāravaiśāradye'dhyātmaprasādaḥ","The concentration \"without discrimination\" being purified, the Chitta becomes firmly fixed."],["1.48","र्तंभरा तत्र प्रज्ञा","rtaṃbharā tatra prajñā","The knowledge in that is called \"filled with Truth\"."],["1.49","श्रुतानुमानप्रज्ञाभ्यां अन्यविषया  विशेषार्थत्वात्","śrutānumānaprajñābhyāṃ anyaviṣayā  viśeṣārthatvāt","The knowledge that is gained from testimony and inference is about common objects. That from the Samadhi just mentioned is of a much higher order, being able to penetrate where inference and testimony cannot go."],["1.50","तज्जः संस्कारोऽन्यसंस्कारप्रतिबन्धी","tajjaḥ saṃskāro'nyasaṃskārapratibandhī","The resulting impression from this Samadhi obstructs all other impressions."],["1.51","तस्यापि निरोधे सर्वनिरोधान्निर्बीजः समाधिः","tasyāpi nirodhe sarvanirodhānnirbījaḥ samādhiḥ","By the restraint of even this (impression, which obstructs all other impressions), all being restrained, comes the \"seedless\" Samadhi."]]},{"id":"sadhana","num":2,"title":"Sadhana Pada","sa":"साधनपादः","glyph":"सा","cloth":"#314266","range":"2.1 – 2.55","theme":"On Spiritual Practice & Ashtanga Yoga","crux":"Introduces Kriya Yoga (tapas, svadhyaya, Ishvara-pranidhana), diagnoses the five afflictions (kleshas: avidya, asmita, raga, dvesha, abhinivesha), and lays out the first five limbs of Ashtanga Yoga: Yama, Niyama, Asana, Pranayama, and Pratyahara.","count":55,"m":[["2.1","तपःस्वाध्यायेश्वरप्रणिधानानि क्रियायोगः","tapaḥsvādhyāyeśvarapraṇidhānāni kriyāyogaḥ","Mortification, study, and surrendering fruits of work to God are called Kriyā-Yoga."],["2.2","समाधिभावनार्थः क्लेशतनूकरणार्थश्च","samādhibhāvanārthaḥ kleśatanūkaraṇārthaśca","(It is for) the practice of Samadhi and minimising the pain-bearing obstructions."],["2.3","अविद्यास्मितारागद्वेषाभिनिवेशाः क्लेशाः","avidyāsmitārāgadveṣābhiniveśāḥ kleśāḥ","The pain-bearing obstructions are — ignorance, egoism, attachment, aversion, and clinging to life."],["2.4","अविद्या क्षेत्रं उत्तरेषां प्रसुप्ततनुविच्छिन्नोदाराणां","avidyā kṣetraṃ uttareṣāṃ prasuptatanuvicchinnodārāṇāṃ","Ignorance is the productive field of all these that follow, whether they are dormant, attenuated, overpowered, or expanded."],["2.5","अनित्याशुचिदुःखानात्मसु नित्यशुचिसुखात्मख्यातिरविद्या","anityāśuciduḥkhānātmasu nityaśucisukhātmakhyātiravidyā","Ignorance is taking the non-eternal, the impure, the painful, and the non-Self for the eternal, the pure, the happy, and the Atman or Self (respectively)."],["2.6","दृग्दर्शनशक्त्योरेकात्मतेवास्मिता","dṛgdarśanaśaktyorekātmatevāsmitā","Egoism is the identification of the seer with the instrument of seeing."],["2.7","सुखानुशयी  रागः","sukhānuśayī  rāgaḥ","Attachment is that which dwells on pleasure."],["2.8","दुःखानुशयी  द्वेषः","duḥkhānuśayī  dveṣaḥ","Aversion is that which dwells on pain."],["2.9","स्वरसवाही विदुषोऽपि तथारूढोऽभिनिवेशः","svarasavāhī viduṣo'pi tathārūḍho'bhiniveśaḥ","Flowing through its own nature, and established even in the learned, is the clinging to life."],["2.10","ते प्रतिप्रसवहेयाः सूक्ष्माः","te pratiprasavaheyāḥ sūkṣmāḥ","The fine Samskaras are to be conquered by resolving them into their causal state."],["2.11","ध्यानहेयास्तद्वृत्तयः","dhyānaheyāstadvṛttayaḥ","By meditation, their (gross) modifications are to be rejected."],["2.12","क्लेशमूलः कर्माशयो दृष्टादृष्टजन्मवेदनीयः","kleśamūlaḥ karmāśayo dṛṣṭādṛṣṭajanmavedanīyaḥ","The \"receptacle of works\" has its root in these pain-bearing obstructions, and their experience is in this visible life, or in the unseen life."],["2.13","सति मूले तद्विपाको जात्यायुर्भोगाः","sati mūle tadvipāko jātyāyurbhogāḥ","The root being there, the fruition comes (in the form of) species, life, and experience of pleasure and pain."],["2.14","ते ह्लादपरितापफलाः पुण्यापुण्यहेतुत्वात्","te hlādaparitāpaphalāḥ puṇyāpuṇyahetutvāt","They bear fruit as pleasure or pain, caused by virtue or vice."],["2.15","परिणामतापसंस्कारदुःखैर्गुणवृत्तिविरोधाच्च दुःखमेव सर्वं विवेकिनः","pariṇāmatāpasaṃskāraduḥkhairguṇavṛttivirodhācca duḥkhameva sarvaṃ vivekinaḥ","To the discriminating, all is, as it were, painful on account of everything bringing pain either as consequence, or as anticipation of loss of happiness, or as fresh craving arising from impressions of happiness, and also as counteraction of qualities."],["2.16","हेयं दुःखं अनागतं","heyaṃ duḥkhaṃ anāgataṃ","The misery which is not yet come is to be avoided."],["2.17","द्रष्टृदृश्ययोः संयोगो हेयहेतुः","draṣṭṛdṛśyayoḥ saṃyogo heyahetuḥ","The cause of that which is to be avoided is the junction of the seer and the seen."],["2.18","प्रकाशक्रियास्थितिशीलं भूतेन्द्रियात्मकं भोगापवर्गार्थंदृश्यं","prakāśakriyāsthitiśīlaṃ bhūtendriyātmakaṃ bhogāpavargārthaṃdṛśyaṃ","The experienced is composed of elements and organs, is of the nature of illumination, action, and inertia, and is for the purpose of experience and release (of the experiencer)."],["2.19","विशेषाविशेषलिङ्गमात्रालिङ्गानि  गुणपर्वाणि","viśeṣāviśeṣaliṅgamātrāliṅgāni  guṇaparvāṇi","The states of the qualities are the defined, the undefined, the indicated only, and the signless."],["2.20","द्रष्टा दृशिमात्रः शुद्धोऽपि प्रत्ययानुपश्यः","draṣṭā dṛśimātraḥ śuddho'pi pratyayānupaśyaḥ","The seer is intelligence only, and though pure, sees through the colouring of the intellect."],["2.21","तदर्थ एव दृश्यस्यात्मा","tadartha eva dṛśyasyātmā","The nature of the experienced is for him."],["2.22","कृतार्थं प्रति नष्टं अप्यनष्टं तद्, अन्यसाधारणत्वात्","kṛtārthaṃ prati naṣṭaṃ apyanaṣṭaṃ tad, anyasādhāraṇatvāt","Though destroyed for him whose goal has been gained, yet it is not destroyed, being common to others."],["2.23","स्वस्वामिशक्त्योः स्वरूपोपलब्धिहेतुः संयोगः","svasvāmiśaktyoḥ svarūpopalabdhihetuḥ saṃyogaḥ","Junction is the cause of the realisation of the nature of both the powers, the experienced and its Lord."],["2.24","तस्य हेतुरविद्या","tasya heturavidyā","Ignorance is its cause."],["2.25","तदभावात्संयोगाभावो हानं. तद्दृशेः कैवल्यं","tadabhāvātsaṃyogābhāvo hānaṃ. taddṛśeḥ kaivalyaṃ","There being absence of that (ignorance) there is absence of junction, which is the thing-to-be-avoided; that is the independence of the seer."],["2.26","विवेकख्यातिरविप्लवा हानोपायः","vivekakhyātiraviplavā hānopāyaḥ","The means of destruction of ignorance is unbroken practice of discrimination."],["2.27","तस्य सप्तधा प्रान्तभूमिः प्रज्ञा","tasya saptadhā prāntabhūmiḥ prajñā","His knowledge is of the sevenfold highest ground."],["2.28","योगाङ्गानुष्ठानादशुद्धिक्षये ज्ञानदीप्तिर्, आविवेकख्यातेः","yogāṅgānuṣṭhānādaśuddhikṣaye jñānadīptir, āvivekakhyāteḥ","By the practice of the different parts of Yogas the impurities being destroyed, knowledge becomes effulgent up to discrimination."],["2.29","यमनियमासनप्राणायामप्रत्याहारधारणाध्यानसमाधयोऽष्टावङ्गानि","yamaniyamāsanaprāṇāyāmapratyāhāradhāraṇādhyānasamādhayo'ṣṭāvaṅgāni","Yama, Niyama, Āsana, Prānāyāma, Pratyāhāra, Dhāranā, Dhyāna, and Samādhi are the eight limbs of Yoga."],["2.30","अहिंसासत्यास्तेयब्रह्मचर्यापरिग्रहा  यमाः","ahiṃsāsatyāsteyabrahmacaryāparigrahā  yamāḥ","Non-killing, truthfulness, non-stealing, continence, and non-receiving are called Yamas."],["2.31","जातिदेशकालसमयानवच्छिन्नाः  सार्वभौमा महाव्रतं","jātideśakālasamayānavacchinnāḥ  sārvabhaumā mahāvrataṃ","These, unbroken by time, place, purpose, and caste - rules, are (universal) great vows."],["2.32","शौचसंतोषतपःस्वाध्यायेश्वरप्रणिधानानि नियमाः","śaucasaṃtoṣatapaḥsvādhyāyeśvarapraṇidhānāni niyamāḥ","Internal and external purification, contentment, mortification, study, and worship of God are the Niyamas."],["2.33","वितर्कबाधने प्रतिपक्षभावनं","vitarkabādhane pratipakṣabhāvanaṃ","To obstruct thoughts which are inimical to Yoga, contrary thoughts should be brought."],["2.34","वितर्का हिंसादयः कृतकारितानुमोदिता लोभक्रोधमोहपूर्वकामृदुमध्याधिमात्रा दुःखाज्ञानानन्तफला इतिप्रतिपक्षभावनं","vitarkā hiṃsādayaḥ kṛtakāritānumoditā lobhakrodhamohapūrvakāmṛdumadhyādhimātrā duḥkhājñānānantaphalā itipratipakṣabhāvanaṃ","The obstructions to Yoga are killing, falsehood, etc., whether committed, caused, or approved; either through avarice, or anger, or ignorance; whether slight, middling, or great; and they result in infinite ignorance and misery. This is (the method of) thinking the contrary."],["2.35","अहिंसाप्रतिष्ठायां तत्संनिधौ वैरत्यागः","ahiṃsāpratiṣṭhāyāṃ tatsaṃnidhau vairatyāgaḥ","Non-killing being established, in his presence all enmities cease (in others)."],["2.36","सत्यप्रतिष्ठायां क्रियाफलाश्रयत्वं","satyapratiṣṭhāyāṃ kriyāphalāśrayatvaṃ","By the establishment of truthfulness the Yogi gets the power of attaining for himself and others the fruits of work without the works."],["2.37","अस्तेयप्रतिष्ठायां सर्वरत्नोपस्थानं","asteyapratiṣṭhāyāṃ sarvaratnopasthānaṃ","By the establishment of non-stealing all wealth comes to the Yogi."],["2.38","ब्रह्मचर्यप्रतिष्ठायां वीर्यलाभः","brahmacaryapratiṣṭhāyāṃ vīryalābhaḥ","By the establishment of continence energy is gained."],["2.39","अपरिग्रहस्थैर्ये जन्मकथंतासंबोधः","aparigrahasthairye janmakathaṃtāsaṃbodhaḥ","When he is fixed in non-receiving, he gets the memory of past life."],["2.40","शौचात्स्वाङ्गजुगुप्सा परैरसंसर्गः","śaucātsvāṅgajugupsā parairasaṃsargaḥ","Internal and external cleanliness being established, there arises disgust for one's own body, and non-intercourse with others."],["2.41","सत्त्वशुद्धिसौमनस्यैकाग्र्येन्द्रियजयात्मदर्शनयोग्यत्वानि च","sattvaśuddhisaumanasyaikāgryendriyajayātmadarśanayogyatvāni ca","There also arises purification of the Sattva, cheerfulness of the mind, concentration, conquest of the organs, and fitness for the realisation of the Self."],["2.42","संतोषादनुत्तमः  सुखलाभः","saṃtoṣādanuttamaḥ  sukhalābhaḥ","From contentment comes superlative happiness."],["2.43","कायेन्द्रियसिद्धिरशुद्धिक्षयात्तपसः","kāyendriyasiddhiraśuddhikṣayāttapasaḥ","The result of mortification is bringing powers to the organs and body, by destroying the impurity."],["2.44","स्वाध्यायादिष्टदेवतासंप्रयोगः","svādhyāyādiṣṭadevatāsaṃprayogaḥ","By repetition of the Mantra comes the realisation of the intended deity."],["2.45","समाधिसिद्धिरीश्वरप्रणिधानात्","samādhisiddhirīśvarapraṇidhānāt","By sacrificing all the Ishvara comes Samadhi."],["2.46","स्थिरसुखं आसनं","sthirasukhaṃ āsanaṃ","Posture is that which is firm and pleasant."],["2.47","प्रयत्नशैथिल्यानन्तसमापत्तिभ्यां","prayatnaśaithilyānantasamāpattibhyāṃ","By lessening the natural tendency (for restlessness) and meditating on the unlimited, posture becomes firm and pleasant."],["2.48","ततो द्वन्द्वानभिघातः","tato dvandvānabhighātaḥ","Seat being conquered, the dualities do not obstruct."],["2.49","तस्मिन्सति श्वासप्रश्वासयोर्गतिविच्छेदः प्राणायामः","tasminsati śvāsapraśvāsayorgativicchedaḥ prāṇāyāmaḥ","Controlling the motion of the exhalation and the inhalation follows after this."],["2.50","बाह्याभ्यन्तरस्तम्भवृत्तिर् देशकालसंख्याभिःपरिदृष्टो दीर्घसूक्ष्मः","bāhyābhyantarastambhavṛttir deśakālasaṃkhyābhiḥparidṛṣṭo dīrghasūkṣmaḥ","Its modifications are either external or internal, or motionless, regulated by place, time, and number, either long or short."],["2.51","बाह्याभ्यन्तरविषयाक्षेपी चतुर्थः","bāhyābhyantaraviṣayākṣepī caturthaḥ","The fourth is restraining the Prana by reflecting on external or internal object."],["2.52","ततः क्षीयते प्रकाशावरणं","tataḥ kṣīyate prakāśāvaraṇaṃ","From that, the covering to the light of the Chitta is attenuated."],["2.53","धारणासु च योग्यता मनसः","dhāraṇāsu ca yogyatā manasaḥ","The mind becomes fit for Dharana."],["2.54","स्वविषयासंप्रयोगे चित्तस्य स्वरूपानुकार  इवेन्द्रियाणांप्रत्याहारः","svaviṣayāsaṃprayoge cittasya svarūpānukāra  ivendriyāṇāṃpratyāhāraḥ","The drawing in of the organs is by their giving up their own objects and taking the form of the mind-stuff, as it were."],["2.55","ततः परमा वश्यतेन्द्रियाणां","tataḥ paramā vaśyatendriyāṇāṃ","Thence arises supreme control of the organs."]]},{"id":"vibhuti","num":3,"title":"Vibhuti Pada","sa":"विभूतिपादः","glyph":"वि","cloth":"#2e4f3e","range":"3.1 – 3.55","theme":"On Inner Limbs, Samyama & Accomplishments","crux":"Presents the three inner limbs — Dharana (concentration), Dhyana (meditation), and Samadhi (absorption) — united as Samyama, explores the subtle powers (vibhutis) arising from deep mastery, and warns that non-attachment even to powers leads to liberation.","count":55,"m":[["3.1","देशबन्धश्चित्तस्य धारणा","deśabandhaścittasya dhāraṇā","Dhāranā is holding the mind on to some particular object."],["3.2","तत्र प्रत्ययैकतानता ध्यानं","tatra pratyayaikatānatā dhyānaṃ","An unbroken flow of knowledge in that object is Dhyāna."],["3.3","तदेवार्थमात्रनिर्भासं स्वरूपशून्यं इव समाधिः","tadevārthamātranirbhāsaṃ svarūpaśūnyaṃ iva samādhiḥ","When that, giving up all forms, reflects only the meaning, it is Samādhi."],["3.4","त्रयं एकत्र संयमः","trayaṃ ekatra saṃyamaḥ","(These) three (when practised) in regard to one object is Samyama."],["3.5","तज्जयात्प्रज्ञालोकः","tajjayātprajñālokaḥ","By the conquest of that comes light of knowledge."],["3.6","तस्य भूमिषु विनियोगः","tasya bhūmiṣu viniyogaḥ","That should be employed in stages."],["3.7","त्रयं अन्तरङ्गं पूर्वेभ्यः","trayaṃ antaraṅgaṃ pūrvebhyaḥ","These three are more internal than those that precede."],["3.8","तदपि बहिरङ्गं निर्बीजस्य","tadapi bahiraṅgaṃ nirbījasya","But even they are external to the seedless (Samadhi)."],["3.9","व्युत्थाननिरोधसंस्कारयोरभिभवप्रादुर्भावौनिरोधक्षणचित्तान्वयो निरोधपरिणामः","vyutthānanirodhasaṃskārayorabhibhavaprādurbhāvaunirodhakṣaṇacittānvayo nirodhapariṇāmaḥ","By the suppression of the disturbed impressions of the mind, and by the rise of impressions of control, the mind, which persists in that moment of control, is said to attain the controlling modifications."],["3.10","तस्य प्रशान्तवाहिता संस्कारात्","tasya praśāntavāhitā saṃskārāt","Its flow becomes steady by habit."],["3.11","सर्वार्थतैकाग्रतयोः क्षयोदयौ चित्तस्य समाधिपरिणामः","sarvārthataikāgratayoḥ kṣayodayau cittasya samādhipariṇāmaḥ","Taking in all sorts of objects, and concentrating upon one object, these two powers being destroyed and manifested respectively, the Chitta gets the modification called Samadhi."],["3.12","ततः पुनः  शान्तोदितौ तुल्यप्रत्ययौचित्तस्यैकाग्रतापरिणामः","tataḥ punaḥ  śāntoditau tulyapratyayaucittasyaikāgratāpariṇāmaḥ","The one-pointedness of the Chitta is when the impression that is past and that which is present are similar."],["3.13","एतेन भूतेन्द्रियेषु धर्मलक्षणावस्थापरिणामा व्याख्याताः","etena bhūtendriyeṣu dharmalakṣaṇāvasthāpariṇāmā vyākhyātāḥ","By this is explained the threefold transformation of form, time and state, in fine or gross matter and in the organs."],["3.14","शान्तोदिताव्यपदेश्यधर्मानुपाती धर्मी","śāntoditāvyapadeśyadharmānupātī dharmī","That which is acted upon by transformation, either past, present, or yet to be manifested is the qualified."],["3.15","क्रमान्यत्वं परिणामान्यत्वे हेतुः","kramānyatvaṃ pariṇāmānyatve hetuḥ","The succession of changes is the cause of manifold evolution."],["3.16","परिणामत्रयसंयमादतीतानागतज्ञानं","pariṇāmatrayasaṃyamādatītānāgatajñānaṃ","By making Samyama on the three sorts of changes comes the knowledge of past and future."],["3.17","शब्दार्थप्रत्ययानां इतरेतराध्यासात्संकरः.तत्प्रविभागसंयमात्सर्वभूतरुतज्ञानं","śabdārthapratyayānāṃ itaretarādhyāsātsaṃkaraḥ.tatpravibhāgasaṃyamātsarvabhūtarutajñānaṃ","By making Samyama on word, meaning and knowledge, which are ordinarily confused, comes the knowledge of all animal sounds."],["3.18","संस्कारसाक्षत्करणात्पूर्वजातिज्ञानं","saṃskārasākṣatkaraṇātpūrvajātijñānaṃ","By perceiving the impressions, (comes) the knowledge of past life."],["3.19","प्रत्ययस्य परचित्तज्ञानं","pratyayasya paracittajñānaṃ","By making Samyama on the signs in another's body, knowledge of his mind comes."],["3.20","न च तत्सालम्बनं,  तस्याविषयीभूतत्वात्","na ca tatsālambanaṃ,  tasyāviṣayībhūtatvāt","But not its contents, that not being the object of the Samyama."],["3.21","कायरूपसंयमात्तद्ग्राह्यशक्तिस्तम्भेचक्षुःप्रकाशासंप्रयोगेऽन्तर्धानं","kāyarūpasaṃyamāttadgrāhyaśaktistambhecakṣuḥprakāśāsaṃprayoge'ntardhānaṃ","By making Samyama on the form of the body, the perceptibility of the form being obstructed and the power of manifestation in the eye being separated, the Yogi's body becomes unseen."],["3.22","सोपक्रमं निरुपक्रमं च कर्म. तत्संयमादपरान्तज्ञानम्,अरिष्टेभ्यो वा","sopakramaṃ nirupakramaṃ ca karma. tatsaṃyamādaparāntajñānam,ariṣṭebhyo vā","Karma is of two kinds — soon to be fructified and late to be fructified. By making Samyama on these, or by the signs called Arishta, portents, the Yogis know the exact time of separation from their bodies."],["3.23","मैत्र्यादिषु बलानि","maitryādiṣu balāni","By making Samyama on friendship, mercy, etc. (I.33), the Yogi excels in the respective qualities."],["3.24","बलेषु हस्तिबलादीनि","baleṣu hastibalādīni","By making Samyama on the strength of the elephant and others, their respective strength comes to the Yogi."],["3.25","प्रवृत्त्यालोकन्यासात्सूक्ष्मव्यवहितविप्रकृष्टज्ञानं","pravṛttyālokanyāsātsūkṣmavyavahitaviprakṛṣṭajñānaṃ","By making Samyama on the Effulgent Light (I.36), comes the knowledge of the fine, the obstructed, and the remote."],["3.26","भुवनज्ञानं सूर्ये संयमात्","bhuvanajñānaṃ sūrye saṃyamāt","By making Samyama on the sun, (comes) the knowledge of the world."],["3.27","चन्द्रे ताराव्यूहज्ञानं","candre tārāvyūhajñānaṃ","On the moon, (comes) the knowledge of the cluster of stars."],["3.28","ध्रुवे तद्गतिज्ञानं","dhruve tadgatijñānaṃ","On the pole-star, (comes) the knowledge of the motions of the stars."],["3.29","नाभिचक्रे कायव्यूहज्ञानं","nābhicakre kāyavyūhajñānaṃ","On the navel circle, (comes) the knowledge of the constitution of the body."],["3.30","कण्ठकूपे क्षुत्पिपासानिवृत्तिः","kaṇṭhakūpe kṣutpipāsānivṛttiḥ","On the hollow of the throat, (comes) cessation of hunger."],["3.31","कूर्मनाड्यां स्थैर्यं","kūrmanāḍyāṃ sthairyaṃ","On the nerve called Kurma, (comes) fixity of the body."],["3.32","मूर्धज्योतिषि सिद्धदर्शनं","mūrdhajyotiṣi siddhadarśanaṃ","On the light emanating from the top of the head, sight of the Siddhas."],["3.33","प्रातिभाद्वा सर्वं","prātibhādvā sarvaṃ","Or by the power of Prātibha, all knowledge."],["3.34","हृदये चित्तसंवित्","hṛdaye cittasaṃvit","In the heart, knowledge of minds."],["3.35","सत्त्वपुरुषयोरत्यन्तासंकीर्णयोः प्रत्ययाविशेषो  भोगःपरार्थत्वात्स्वार्थसंयमात् पुरुषज्ञानं","sattvapuruṣayoratyantāsaṃkīrṇayoḥ pratyayāviśeṣo  bhogaḥparārthatvātsvārthasaṃyamāt puruṣajñānaṃ","Enjoyment comes from the non-discrimination of the soul and Sattva which are totally different because the latter's actions are for another. Samyama on the self-centred one gives knowledge of the Purusha."],["3.36","ततः प्रातिभश्रावणवेदनादर्शास्वादवार्ता जायन्ते","tataḥ prātibhaśrāvaṇavedanādarśāsvādavārtā jāyante","From that arises the knowledge belonging to Pratibha and (supernatural) hearing, touching, seeing, tasting and smelling."],["3.37","ते समाधावुपसर्गा. व्युत्थाने सिद्धयः","te samādhāvupasargā. vyutthāne siddhayaḥ","These are obstacles to Samadhi; but they are powers in the worldly state."],["3.38","बन्धकारणशैथिल्यात्प्रचारसंवेदनाच्च चित्तस्यपरशरीरावेशः","bandhakāraṇaśaithilyātpracārasaṃvedanācca cittasyaparaśarīrāveśaḥ","When the cause of bondage of the Chitta has become loosened, the Yogi, by his knowledge of its channels of activity (the nerves), enters another's body."],["3.39","उदानजयाज्जलपङ्ककण्टकादिष्वसङ्ग उत्क्रान्तिश्च","udānajayājjalapaṅkakaṇṭakādiṣvasaṅga utkrāntiśca","By conquering the current called Udāna the Yogi does not sink in water or in swamps, he can walk on thorns etc., and can die at will."],["3.40","समानजयाज्ज्वलनं","samānajayājjvalanaṃ","By the conquest of the current Samāna he is surrounded by a blaze of light."],["3.41","श्रोत्राकाशयोः संबन्धसंयमाद्दिव्यं श्रोत्रं","śrotrākāśayoḥ saṃbandhasaṃyamāddivyaṃ śrotraṃ","By making Samyama on the relation between the ear and the Akasha comes divine hearing."],["3.42","कायाकाशयोः संबन्धसंयमाल्लघुतूलसमापत्तेश्चाकाशगमनं","kāyākāśayoḥ saṃbandhasaṃyamāllaghutūlasamāpatteścākāśagamanaṃ","By making Samyama on the relation between the Akasha and the body and becoming light as cotton-wool etc., through meditation on them, the Yogi goes through the skies."],["3.43","बहिरकल्पिता वृत्तिर्महाविदेहा. ततः प्रकाशावरणक्षयः","bahirakalpitā vṛttirmahāvidehā. tataḥ prakāśāvaraṇakṣayaḥ","By making Samyama on the \"real modifications\" of the mind, outside of the body, called great disembodiedness, comes disappearance of the covering to light."],["3.44","स्थूलस्वरूपसूक्ष्मान्वयार्थवत्त्वसंयमाद्भूतजयः","sthūlasvarūpasūkṣmānvayārthavattvasaṃyamādbhūtajayaḥ","By making Samyama on the gross and fine forms of the elements, their essential traits, the inherence of the Gunas in them and on their contributing to the experience of the soul, comes mastery of the elements."],["3.45","ततोऽणिमादिप्रादुर्भावः कायसंपत्तद्धर्मानभिघातश्च","tato'ṇimādiprādurbhāvaḥ kāyasaṃpattaddharmānabhighātaśca","From that comes minuteness and the rest of the powers, \"glorification of the body,\" and indestructibleness of the bodily qualities."],["3.46","रूपलावण्यबलवज्रसंहननत्वानि कायसंपत्","rūpalāvaṇyabalavajrasaṃhananatvāni kāyasaṃpat","The \"glorification of the body\" is beauty, complexion, strength, adamantine hardness."],["3.47","ग्रहणस्वरूपास्मितान्वयार्थवत्त्वसंयमादिन्द्रियजयः","grahaṇasvarūpāsmitānvayārthavattvasaṃyamādindriyajayaḥ","By making Samyama on the objectivity and power of illumination of the organs, on egoism, the inherence of the Gunas in them and on their contributing to the experience of the soul, comes the conquest of the organs."],["3.48","ततो मनोजवित्वं  विकरणभावः प्रधानजयश्च","tato manojavitvaṃ  vikaraṇabhāvaḥ pradhānajayaśca","From that comes to the body the power of rapid movement like the mind, power of the organs independently of the body, and conquest of nature."],["3.49","सत्त्वपुरुषान्यताख्यातिमात्रस्य सर्वभावाधिष्ठातृत्वंसर्वज्ञातृत्वं च","sattvapuruṣānyatākhyātimātrasya sarvabhāvādhiṣṭhātṛtvaṃsarvajñātṛtvaṃ ca","By making Samyama on the discrimination between the Sattva and the Purusha come omnipotence and omniscience."],["3.50","तद्वैराग्यादपि दोषबीजक्षये कैवल्यं","tadvairāgyādapi doṣabījakṣaye kaivalyaṃ","By giving up even these powers comes the destruction of the very seed of evil, which leads to Kaivalya."],["3.51","स्थान्युपनिमन्त्रणे  सङ्गस्मयाकरणं पुनरनिष्टप्रसङ्गात्","sthānyupanimantraṇe  saṅgasmayākaraṇaṃ punaraniṣṭaprasaṅgāt","The Yogi should not feel allured or flattered by the overtures of celestial beings for fear of evil again."],["3.52","क्षणतत्क्रमयोः संयमाद्विवेकजं ज्ञानं","kṣaṇatatkramayoḥ saṃyamādvivekajaṃ jñānaṃ","By making Samyama on a particle of time and its precession and succession comes discrimination."],["3.53","जातिलक्षणदेशैरन्यतानवच्छेदात्तुल्ययोस्ततः प्रतिपत्तिः","jātilakṣaṇadeśairanyatānavacchedāttulyayostataḥ pratipattiḥ","Those things which cannot be differentiated by species, sign, and place, even they will be discriminated by the above Samyama."],["3.54","तारकं सर्वविषयं सर्वथाविषयं अक्रमं चेति विवेकजंज्ञानं","tārakaṃ sarvaviṣayaṃ sarvathāviṣayaṃ akramaṃ ceti vivekajaṃjñānaṃ","The saving knowledge is that knowledge of discrimination which simultaneously covers all objects, in all their variations."],["3.55","सत्त्वपुरुषयोः शुद्धिसाम्ये कैवल्यं इति","sattvapuruṣayoḥ śuddhisāmye kaivalyaṃ iti","By the similarity of purity between the Sattva and the Purusha comes Kaivalya."]]},{"id":"kaivalya","num":4,"title":"Kaivalya Pada","sa":"कैवल्यपादः","glyph":"कै","cloth":"#7b5b2a","range":"4.1 – 4.34","theme":"On Absolute Freedom & Liberation","crux":"Examines karma, latent impressions (vasanas), the distinction between the ever-changing mind (chitta) and the unchanging witness (Purusha), culminating in Dharma-Megha Samadhi and Kaivalya — consciousness established in its own pure nature.","count":34,"m":[["4.1","जन्मौषधिमन्त्रतपःसमाधिजाः सिद्धयः","janmauṣadhimantratapaḥsamādhijāḥ siddhayaḥ","The Siddhis (powers) are attained by birth, chemical means, power of words, mortification, or concentration."],["4.2","जात्यन्तरपरिणामः प्रकृत्यापूरात्","jātyantarapariṇāmaḥ prakṛtyāpūrāt","The change into another species is by the filling in of nature."],["4.3","निमित्तं अप्रयोजकं प्रकृतीनां. वरणभेदस्तु ततः क्षेत्रिकवत्","nimittaṃ aprayojakaṃ prakṛtīnāṃ. varaṇabhedastu tataḥ kṣetrikavat","Good and bad deeds are not the direct causes in the transformations of nature, but they act as breakers of obstacles to the evolutions of nature: as a farmer breaks the obstacles to the course of water, which then runs down by its own nature."],["4.4","निर्माणचित्तान्यस्मितामात्रात्","nirmāṇacittānyasmitāmātrāt","From egoism alone proceed the created minds."],["4.5","प्रवृत्तिभेदे प्रयोजकं चित्तं एकं अनेकेषां","pravṛttibhede prayojakaṃ cittaṃ ekaṃ anekeṣāṃ","Though the activities of the different created minds are various, the one original mind is the controller of them all."],["4.6","तत्र ध्यानजं अनाशयं","tatra dhyānajaṃ anāśayaṃ","Among the various Chittas, that which is attained by Samadhi is desireless."],["4.7","कर्माशुक्लाकृष्णं योगिनस्. त्रिविधं इतरेषां","karmāśuklākṛṣṇaṃ yoginas. trividhaṃ itareṣāṃ","Works are neither black nor white for the Yogis; for others they are threefold — black, white, and mixed."],["4.8","ततस्तद्विपाकानुगुणानां एवाभिव्यक्तिर्वासनानां","tatastadvipākānuguṇānāṃ evābhivyaktirvāsanānāṃ","From these threefold works are manifested in each state only those desires (which are) fitting to that state alone. (The others are held in abeyance for the time being.)"],["4.9","जातिदेशकालव्यवहितानां अप्यानन्तर्यं, स्मृतिसंस्कारयोरेकरूपत्वात्","jātideśakālavyavahitānāṃ apyānantaryaṃ, smṛtisaṃskārayorekarūpatvāt","There is consecutiveness in desires, even though separated by species, space, and time, there being identification of memory and impressions."],["4.10","तासां अनादित्वं चाशिषो  नित्यत्वात्","tāsāṃ anāditvaṃ cāśiṣo  nityatvāt","Thirst for happiness being eternal, desires are without beginning."],["4.11","हेतुफलाश्रयालम्बनैः संगृहीतत्वादेषां अभावे तदभावः","hetuphalāśrayālambanaiḥ saṃgṛhītatvādeṣāṃ abhāve tadabhāvaḥ","Being held together by cause, effect, support, and objects, in the absence of these is its absence."],["4.12","अतीतानागतं स्वरूपतोऽस्त्यध्वभेदाद्धर्माणां","atītānāgataṃ svarūpato'styadhvabhedāddharmāṇāṃ","The past and future exist in their own nature, qualities having different ways."],["4.13","ते व्यक्तसूक्ष्मा गुणात्मानः","te vyaktasūkṣmā guṇātmānaḥ","They are manifested or fine, being of the nature of the Gunas."],["4.14","परिणामैकत्वाद्वस्तुतत्त्वं","pariṇāmaikatvādvastutattvaṃ","The unity in things is from the unity in changes."],["4.15","वस्तुसाम्ये चित्तभेदात्तयोर्विभक्तः  पन्थाः","vastusāmye cittabhedāttayorvibhaktaḥ  panthāḥ","Since perception and desire vary with regard to the same object, mind and object are of different nature."],["4.16","न चैकचित्ततन्त्रं वस्तु तदप्रमाणकं तदा किं स्यात्","na caikacittatantraṃ vastu tadapramāṇakaṃ tadā kiṃ syāt",""],["4.17","तदुपरागापेक्षत्वात् चित्तस्य वस्तु ज्ञाताज्ञातं","taduparāgāpekṣatvāt cittasya vastu jñātājñātaṃ","Things are known or unknown to the mind, being dependent on the colouring which they give to the mind."],["4.18","सदा ज्ञाताश्चित्तवृत्तयस्, तत्प्रभोः पुरुषस्यापरिणामित्वात्","sadā jñātāścittavṛttayas, tatprabhoḥ puruṣasyāpariṇāmitvāt","The states of the mind are always known, because the lord of the mind, the Purusha, is unchangeable."],["4.19","न तत्स्वाभासं, दृश्यत्वात्","na tatsvābhāsaṃ, dṛśyatvāt","The mind is not self-luminous, being an object."],["4.20","एकसमये चोभयानवधारणं","ekasamaye cobhayānavadhāraṇaṃ","From its being unable to cognise both at the same time."],["4.21","चित्तान्तरदृश्ये बुद्धिबुद्धेरतिप्रसङ्गः स्मृतिसंकरश्च","cittāntaradṛśye buddhibuddheratiprasaṅgaḥ smṛtisaṃkaraśca","Another cognising mind being assumed, there will be no end to such assumptions, and confusion of memory will be the result."],["4.22","चितेरप्रतिसंक्रमायास्तदाकारापत्तौ स्वबुद्धिसंवेदनं","citerapratisaṃkramāyāstadākārāpattau svabuddhisaṃvedanaṃ","The essence of knowledge (the Purusha) being unchangeable, when the mind takes its form, it becomes conscious."],["4.23","द्रष्टृदृश्योपरक्तं चित्तं सर्वार्थं","draṣṭṛdṛśyoparaktaṃ cittaṃ sarvārthaṃ","Coloured by the seer and the seen the mind is able to understand everything."],["4.24","तदसंख्येयवासनाचित्रं  अपि परार्थं, संहत्यकारित्वात्","tadasaṃkhyeyavāsanācitraṃ  api parārthaṃ, saṃhatyakāritvāt","The mind, though variegated by innumerable desires, acts for another (the Purusha), because it acts in combination."],["4.25","विशेषदर्शिन आत्मभावभावनाविनिवृत्तिः","viśeṣadarśina ātmabhāvabhāvanāvinivṛttiḥ","For the discriminating, the perception of the mind as Atman ceases."],["4.26","तदा विवेकनिम्नं कैवल्यप्राग्भारं चित्तं","tadā vivekanimnaṃ kaivalyaprāgbhāraṃ cittaṃ","Then, bent on discriminating, the mind attains the previous state of Kaivalya (isolation)."],["4.27","तच्छिद्रेषु प्रत्ययान्तराणि संस्कारेभ्यः","tacchidreṣu pratyayāntarāṇi saṃskārebhyaḥ","The thoughts that arise as obstructions to that are from impressions."],["4.28","हानं एषां क्लेशवदुक्तं","hānaṃ eṣāṃ kleśavaduktaṃ","Their destruction is in the same manner as of ignorance, egoism, etc., as said before (II.10)."],["4.29","प्रसंख्यानेऽप्यकुसीदस्य सर्वथाविवेकख्यातेर्धर्ममेघःसमाधिः","prasaṃkhyāne'pyakusīdasya sarvathāvivekakhyāterdharmameghaḥsamādhiḥ","Even when arriving at the right discriminating knowledge of the essences, he who gives up the fruits, unto him comes, as the result of perfect discrimination, the Samadhi called the cloud of virtue."],["4.30","ततः क्लेशकर्मनिवृत्तिः","tataḥ kleśakarmanivṛttiḥ","From that comes cessation of pain and works."],["4.31","तदा सर्वावरणमलापेतस्य ज्ञानस्यानन्त्याज्ज्ञेयं अल्पं","tadā sarvāvaraṇamalāpetasya jñānasyānantyājjñeyaṃ alpaṃ","The knowledge, bereft of covering and impurities, becoming infinite, the knowable becomes small."],["4.32","ततः कृतार्थानां परिणामक्रमपरिसमाप्तिर् गुणानां","tataḥ kṛtārthānāṃ pariṇāmakramaparisamāptir guṇānāṃ","Then are finished the successive transformations of the qualities, they having attained the end."],["4.33","क्षणप्रतियोगी परिणामापरान्तनिर्ग्राह्यः क्रमः","kṣaṇapratiyogī pariṇāmāparāntanirgrāhyaḥ kramaḥ","The changes that exist in relation to moments and which are perceived at the other end (at the end of a series) are succession."],["4.34","पुरुषार्थशून्यानां गुणानां प्रतिप्रसवः कैवल्यं,स्वरूपप्रतिष्ठा वा चितिशक्तिर् इति","puruṣārthaśūnyānāṃ guṇānāṃ pratiprasavaḥ kaivalyaṃ,svarūpapratiṣṭhā vā citiśaktir iti","The resolution in the inverse order of the qualities, bereft of any motive of action for the Purusha, is Kaivalya, or it is the establishment of the power of knowledge in its own nature."]]}]};
+    const CRUX_DATA = {"title":"Crux of Patanjali Yoga Darshana (पातञ्जलयोगदर्शनम्)","total_sutras":195,"padas":[{"num":1,"title":"Samadhi Pada","sa":"समाधिपादः","count":51,"crux":"Defines Yoga as the stilling of mind-fluctuations (chitta-vritti-nirodha), achieved through sustained practice (abhyasa) and dispassion (vairagya), and maps the progressive stages of meditative absorption (samadhi) and devotion to Ishvara (Om)."},{"num":2,"title":"Sadhana Pada","sa":"साधनपादः","count":55,"crux":"Introduces Kriya Yoga (tapas, svadhyaya, Ishvara-pranidhana), diagnoses the five afflictions (kleshas: avidya, asmita, raga, dvesha, abhinivesha), and lays out the first five limbs of Ashtanga Yoga: Yama, Niyama, Asana, Pranayama, and Pratyahara."},{"num":3,"title":"Vibhuti Pada","sa":"विभूतिपादः","count":55,"crux":"Presents the three inner limbs — Dharana (concentration), Dhyana (meditation), and Samadhi (absorption) — united as Samyama, explores the subtle powers (vibhutis) arising from deep mastery, and warns that non-attachment even to powers leads to liberation."},{"num":4,"title":"Kaivalya Pada","sa":"कैवल्यपादः","count":34,"crux":"Examines karma, latent impressions (vasanas), the distinction between the ever-changing mind (chitta) and the unchanging witness (Purusha), culminating in Dharma-Megha Samadhi and Kaivalya — consciousness established in its own pure nature."}],"ashtanga_yoga":[{"num":1,"name":"Yama","sa":"यम","ref":"2.30","desc":"Five universal ethical restraints: Ahimsa, Satya, Asteya, Brahmacharya, Aparigraha."},{"num":2,"name":"Niyama","sa":"नियम","ref":"2.32","desc":"Five personal observances: Shaucha, Santosha, Tapas, Svadhyaya, Ishvara Pranidhana."},{"num":3,"name":"Asana","sa":"आसन","ref":"2.46","desc":"Steady and comfortable posture (Sthira-sukham asanam)."},{"num":4,"name":"Pranayama","sa":"प्राणायाम","ref":"2.49","desc":"Refinement and regulation of vital breath (inhalation, exhalation, retention)."},{"num":5,"name":"Pratyahara","sa":"प्रत्याहार","ref":"2.54","desc":"Inward withdrawal of the senses from external objects toward the calm mind."},{"num":6,"name":"Dharana","sa":"धारणा","ref":"3.1","desc":"Binding and steadying attention on a single chosen point of focus."},{"num":7,"name":"Dhyana","sa":"ध्यान","ref":"3.2","desc":"Unbroken, effortless flow of awareness toward the object of contemplation."},{"num":8,"name":"Samadhi","sa":"समाधि","ref":"3.3","desc":"Meditative absorption where only the essence of the object shines forth."}],"languages":[{"code":"en","name":"English","native":"English","group":"World","voice":"en-US","essence":"Yoga is the stilling of the fluctuations of the mind (Chitta Vritti Nirodha) through steady practice (Abhyasa) and dispassion (Vairagya). Through the Eight Limbs (Ashtanga Yoga) and discernment between the Seer (Purusha) and Nature (Prakriti), consciousness rests in absolute freedom (Kaivalya)."},{"code":"hi","name":"Hindi","native":"हिन्दी","group":"Indian","voice":"hi-IN","essence":"योग चित्त की वृत्तियों का निरोध है, जो निरंतर अभ्यास और वैराग्य से सिद्ध होता है। अष्टांग योग के आठ अंगों तथा द्रष्टा (पुरुष) और दृश्य (प्रकृति) के विवेक से साधक कैवल्य (परम स्वतंत्रता) में प्रतिष्ठित होता है।"},{"code":"sa","name":"Sanskrit","native":"संस्कृतम्","group":"Indian","voice":"sa-IN","essence":"योगश्चित्तवृत्तिनिरोधः अभ्यासवैराग्याभ्यां साध्यते। अष्टाङ्गयोगेन विवेकख्यात्या च द्रष्टा स्वरूपेऽवतिष्ठते, तदेव कैवल्यम्।"},{"code":"bn","name":"Bengali","native":"বাংলা","group":"Indian","voice":"bn-IN","essence":"যোগ হলো চিত্তবৃত্তির নিরোধ, যা নিরন্তর অভ্যাস ও বৈরাগ্যের মাধ্যমে সাধিত হয়। অষ্টাঙ্গ যোগ ও পুরুষ-প্রকৃতির বিবেকজ্ঞানের মাধ্যমে চেতনা কৈবল্যে প্রতিষ্ঠিত হয়।"},{"code":"mr","name":"Marathi","native":"मराठी","group":"Indian","voice":"mr-IN","essence":"योग म्हणजे चित्तवृत्तींचा निरोध, जो सतत अभ्यास आणि वैराग्याने साध्य होतो. अष्टांग योग आणि पुरुष-प्रकृती विवेकातून साधक कैवल्य अवस्थेस प्राप्त होतो."},{"code":"te","name":"Telugu","native":"తెలుగు","group":"Indian","voice":"te-IN","essence":"యోగం అనగా చిత్తవృత్తుల నిరోధం; ఇది నిరంతర అభ్యాసం మరియు వైరాగ్యం ద్వారా సిద్ధిస్తుంది. అష్టాంగ యోగం మరియు వివేకఖ్యాతి ద్వారా ఆత్మ కైవల్యాన్ని పొందుతుంది."},{"code":"ta","name":"Tamil","native":"தமிழ்","group":"Indian","voice":"ta-IN","essence":"யோகம் என்பது சித்தத்தின் அலைவுகளை அடக்குவது; இது தொடர்ந்த அப்பியாசம் மற்றும் வைராக்கியத்தால் கைகூடும். அஷ்டாங்க யோகத்தின் வழியே விழிப்புணர்வு கைவல்யம் எனும் முழு விடுதலையை அடைகிறது."},{"code":"gu","name":"Gujarati","native":"ગુજરાતી","group":"Indian","voice":"gu-IN","essence":"યોગ એ ચિત્તવૃત્તિઓનો નિરોધ છે, જે સતત અભ્યાસ અને વૈરાગ્યથી સિદ્ધ થાય છે. અષ્ટાંગ યોગ અને વિવેકખ્યાતિ દ્વારા ચેતના કૈવલ્યમાં પ્રતિષ્ઠિત થાય છે."},{"code":"ur","name":"Urdu","native":"اردو","group":"Indian","voice":"ur-PK","essence":"یوگا ذہن کی لہروں کو پرسکون کرنے کا نام ہے، جو مسلسل مشق (ابھیاس) اور بے نیازی (ویراگیہ) سے حاصل ہوتا ہے۔ اشٹانگ یوگا کے آٹھ اصولوں سے شعور مکمل آزادی (کیولیہ) کو پاتا ہے۔"},{"code":"kn","name":"Kannada","native":"ಕನ್ನಡ","group":"Indian","voice":"kn-IN","essence":"ಯೋಗವು ಚಿತ್ತವೃತ್ತಿಗಳ ನಿರೋಧವಾಗಿದೆ; ಇದು ನಿರಂತರ ಅಭ್ಯಾಸ ಮತ್ತು ವೈರಾಗ್ಯದಿಂದ ಸಿದ್ಧಿಸುತ್ತದೆ. ಅಷ್ಟಾಂಗ ಯೋಗ ಮತ್ತು ವಿವೇಕಖ್ಯಾತಿಯ ಮೂಲಕ ಚೇತನವು ಕೈವಲ್ಯದಲ್ಲಿ ನೆಲೆಸುತ್ತದೆ."},{"code":"or","name":"Odia","native":"ଓଡ଼ିଆ","group":"Indian","voice":"or-IN","essence":"ଯୋଗ ହେଉଛି ଚିତ୍ତବୃତ୍ତିର ନିରୋଧ, ଯାହା ନିରନ୍ତର ଅଭ୍ୟାସ ଓ ବୈରାଗ୍ୟ ଦ୍ୱାରା ସିଦ୍ଧ ହୁଏ। ଅଷ୍ଟାଙ୍ଗ ଯୋଗ ଓ ବିବେକଜ୍ଞାନ ଦ୍ୱାରା ଚେତନା କୈବଲ୍ୟ ପ୍ରାପ୍ତ କରେ।"},{"code":"ml","name":"Malayalam","native":"മലയാളം","group":"Indian","voice":"ml-IN","essence":"യോഗം എന്നത് ചിത്തവൃത്തികളുടെ നിരോധമാണ്; നിരന്തരമായ അഭ്യാസത്തിലൂടെയും വൈരാഗ്യത്തിലൂടെയും അത് സിദ്ധിക്കുന്നു. അഷ്ടാംഗയോഗത്തിലൂടെ ബോധം കൈവല്യമെന്ന പരമസ്വാതന്ത്ര്യത്തിൽ നിലകൊള്ളുന്നു."},{"code":"pa","name":"Punjabi","native":"ਪੰਜਾਬੀ","group":"Indian","voice":"pa-IN","essence":"ਯੋਗ ਚਿੱਤ ਦੀਆਂ ਬਿਰਤੀਆਂ ਦਾ ਨਿਰੋਧ ਹੈ, ਜੋ ਨਿਰੰਤਰ ਅਭਿਆਸ ਅਤੇ ਵੈਰਾਗ ਨਾਲ ਸਿੱਧ ਹੁੰਦਾ ਹੈ। ਅਸ਼ਟਾਂਗ ਯੋਗ ਅਤੇ ਵਿਵੇਕ ਗਿਆਨ ਰਾਹੀਂ ਚੇਤਨਾ ਕੈਵਲਯ ਵਿੱਚ ਟਿਕਦੀ ਹੈ।"},{"code":"as","name":"Assamese","native":"অসমীয়া","group":"Indian","voice":"as-IN","essence":"যোগ হৈছে চিত্তবৃত্তিৰ নিৰোধ, যি নিৰন্তৰ অভ্যাস আৰু বৈৰাগ্যৰ দ্বাৰা সিদ্ধ হয়। অষ্টাংগ যোগ আৰু বিবেকজ্ঞানৰ দ্বাৰা চেতনা কৈৱল্যত প্ৰতিষ্ঠিত হয়।"},{"code":"mai","name":"Maithili","native":"मैथिली","group":"Indian","voice":"hi-IN","essence":"योग चित्तवृत्तिक निरोध थिक, जे निरंतर अभ्यास आ वैराग्य सँ सिद्ध होइत अछि। अष्टांग योग आ विवेकज्ञान सँ साधक कैवल्य मे प्रतिष्ठित होइत छथि।"},{"code":"sat","name":"Santali","native":"ᱥᱟᱱᱛᱟᱲᱤ","group":"Indian","voice":"en-IN","essence":"ᱡᱳᱜᱽ ᱫᱚ ᱢᱚᱱᱮ ᱨᱮᱱᱟᱜ ᱪᱟᱹᱞ ᱛᱷᱤᱨ ᱫᱚᱦᱚᱭ ᱠᱟᱱᱟ, ᱡᱟᱦᱟᱸ ᱫᱚ ᱞᱮᱛᱟᱲ ᱟᱵᱷᱭᱟᱥ ᱟᱨ ᱵᱟᱹᱭᱨᱟᱜᱽ ᱛᱮ ᱧᱟᱢᱚᱜᱼᱟ᱾ ᱟᱥᱴᱟᱝ ᱡᱳᱜᱽ ᱛᱮ ᱡᱤᱣᱤ ᱯᱩᱨᱟᱹ ᱯᱷᱩᱨᱜᱟᱹᱞ (ᱠᱟᱹᱭᱵᱟᱹᱞᱭᱟ) ᱮ ᱧᱟᱢᱟ᱾"},{"code":"ks","name":"Kashmiri","native":"कॉशुर / کٲشُر","group":"Indian","voice":"ur-IN","essence":"یوگ چھُ چتھ ورتی ہنٛد نرودھ، یُس لگاتار ابھیاس تہٕ ویراگیہ سۭتؠ حٲصل گژھان چھُ۔ اشٹانگ یوگ سۭتؠ شعور کیولیہ حٲصل کران چھُ۔"},{"code":"ne","name":"Nepali","native":"नेपाली","group":"Indian","voice":"ne-NP","essence":"योग चित्तका वृत्तिहरूको निरोध हो, जुन निरन्तर अभ्यास र वैराग्यबाट सिद्ध हुन्छ। अष्टाङ्ग योग र विवेकख्यातिद्वारा चेतना कैवल्यमा प्रतिष्ठित हुन्छ।"},{"code":"sd","name":"Sindhi","native":"سنڌي / सिन्धी","group":"Indian","voice":"sd-IN","essence":"يوگ من جي لهرن کي خاموش ڪرڻ آهي، جيڪو مسلسل مشق ۽ بي نيازيءَ سان حاصل ٿئي ٿو. اشٽانگ يوگ ذريعي روح ڪيوليه (مڪمل آزادي) ۾ قائم ٿئي ٿو."},{"code":"kok","name":"Konkani","native":"कोंकणी","group":"Indian","voice":"mr-IN","essence":"योग म्हळ्यार चित्तवृत्तींचो निरोध, जो सतत अभ्यास आनी वैराग्यान सिद्ध जाता. अष्टांग योग आनी विवेकज्ञानान चेतना कैवल्य स्थितीक पावता."},{"code":"doi","name":"Dogri","native":"डोगरी","group":"Indian","voice":"hi-IN","essence":"योग चित्त दियां वृत्तियां दा निरोध ऐ, जेह्ड़ा लगातार अभ्यास ते वैराग्य कन्नै सिद्ध होंदा ऐ। अष्टांग योग कन्नै साधक कैवल्य च प्रतिष्ठित होंदा ऐ।"},{"code":"mni","name":"Manipuri","native":"ꯃꯩꯇꯩꯂꯣꯟ","group":"Indian","voice":"en-IN","essence":"ꯌꯣꯒꯥ ꯍꯥꯏꯕꯁꯤ ꯋꯥꯈꯜꯒꯤ ꯂꯦꯞꯇꯕꯥ ꯈꯣꯡꯆꯠꯁꯤꯡ ꯊꯤꯡꯕꯅꯤ, ꯃꯁꯤ ꯂꯦꯞꯇꯅꯥ ꯇꯝꯕꯥ ꯑꯃꯁꯨꯡ ꯊꯥꯗꯣꯛꯄꯅꯥ ꯐꯪꯏ. ꯑꯁ꯭ꯇꯥꯡꯒꯥ ꯌꯣꯒꯥꯅꯥ ꯀꯩꯕꯜꯌꯥ ꯐꯪꯍꯜꯂꯤ."},{"code":"brx","name":"Bodo","native":"बर'","group":"Indian","voice":"hi-IN","essence":"यगआ गोसोनि सोलायनायखौ थाथ'होनाय, जायखौ नांथाबनाय अभ्यास आरो बैराग्यजों मोननो हायो। अष्टांग यगजों जीवा कैवल्य (उदांस्रि) मोनो।"},{"code":"es","name":"Spanish","native":"Español","group":"World","voice":"es-ES","essence":"El Yoga es el aquietamiento de las fluctuaciones de la mente (Chitta Vritti Nirodha) mediante la práctica constante (Abhyasa) y el desapego (Vairagya). A través de los Ocho Miembros (Ashtanga Yoga), la conciencia reposa en la libertad absoluta (Kaivalya)."},{"code":"fr","name":"French","native":"Français","group":"World","voice":"fr-FR","essence":"Le Yoga est l'apaisement des fluctuations du mental (Chitta Vritti Nirodha) par la pratique constante (Abhyasa) et le détachement (Vairagya). Par les Huit Membres (Ashtanga Yoga), la conscience repose dans la liberté absolue (Kaivalya)."},{"code":"de","name":"German","native":"Deutsch","group":"World","voice":"de-DE","essence":"Yoga ist das Zur-Ruhe-Bringen der Bewegungen des Geistes (Chitta Vritti Nirodha) durch beständige Übung (Abhyasa) und Gleichmut (Vairagya). Über den Achtgliedrigen Pfad (Ashtanga Yoga) ruht das Bewusstsein in vollkommener Freiheit (Kaivalya)."},{"code":"ar","name":"Arabic","native":"العربية","group":"World","voice":"ar-SA","essence":"اليوغا هي تهدئة تقلبات الذهن من خلال الممارسة المستمرة والزهد. وعبر الأركان الثمانية (أشتانغا يوغا) والتمييز الصافي، يستقر الوعي في الحرية المطلقة (كايفاليا)."},{"code":"zh-CN","name":"Chinese","native":"中文","group":"World","voice":"zh-CN","essence":"瑜伽是通过恒常修习（Abhyasa）与离欲（Vairagya）止息心念的波动（Chitta Vritti Nirodha）。借由八支瑜伽与纯觉观照，意识安住于究竟解脱（Kaivalya）。"},{"code":"ja","name":"Japanese","native":"日本語","group":"World","voice":"ja-JP","essence":"ヨーガとは、絶え間ない修習（アビヤーサ）と離欲（ヴァイラーギャ）によって心の作用を止滅すること（チッタ・ヴリッティ・ニローダ）である。八支則（アシュターンガ・ヨーガ）を通じて、意識は絶対の自由（カイヴァリヤ）に安住する。"},{"code":"ru","name":"Russian","native":"Русский","group":"World","voice":"ru-RU","essence":"Йога — это прекращение колебаний ума (читта-вритти-ниродха) посредством постоянной практики (абхьяса) и бесстрастия (вайрагья). Через Восьмеричный путь (Аштанга-йогу) сознание утверждается в абсолютной свободе (Кайвалье)."},{"code":"pt","name":"Portuguese","native":"Português","group":"World","voice":"pt-BR","essence":"O Yoga é a cessação das flutuações da mente (Chitta Vritti Nirodha) por meio da prática constante (Abhyasa) e do desapego (Vairagya). Pelos Oito Membros (Ashtanga Yoga), a consciência repousa na liberdade absoluta (Kaivalya)."},{"code":"id","name":"Indonesian","native":"Bahasa Indonesia","group":"World","voice":"id-ID","essence":"Yoga adalah penenangan gejolak pikiran (Chitta Vritti Nirodha) melalui latihan tekun (Abhyasa) dan ketidaklekatan (Vairagya). Melalui Delapan Anggota Yoga (Ashtanga Yoga), kesadaran bersemayam dalam kebebasan mutlak (Kaivalya)."}]};
+
+    const SCRIPT_OFFSETS = {
+      devanagari: 0x0900, bengali: 0x0980, gurmukhi: 0x0A00, gujarati: 0x0A80,
+      odia: 0x0B00, tamil: 0x0B80, telugu: 0x0C00, kannada: 0x0C80, malayalam: 0x0D00
+    };
+    const TAMIL_MAP = {
+      'अ':'அ','आ':'ஆ','इ':'இ','ई':'ஈ','उ':'உ','ऊ':'ஊ','ऋ':'ரு','ए':'ஏ','ऐ':'ஐ','ओ':'ஓ','औ':'ஔ',
+      'ा':'ா','ि':'ி','ी':'ீ','ु':'ு','ू':'ூ','ृ':'்ரு','े':'ே','ै':'ை','ो':'ோ','ौ':'ௌ','्':'்',
+      'ं':'ம்','ँ':'ம்','ः':'꞉','ॐ':'ஓம்',
+      'क':'க','ख':'க','ग':'க','घ':'க','ङ':'ங','च':'ச','छ':'ச','ज':'ஜ','झ':'ஜ','ञ':'ஞ',
+      'ट':'ட','ठ':'ட','ड':'ட','ढ':'ட','ण':'ண','त':'த','थ':'த','द':'த','ध':'த','न':'ந',
+      'प':'ப','फ':'ப','ब':'ப','भ':'ப','म':'ம','य':'ய','र':'ர','ल':'ல','व':'வ','श':'ஶ','ष':'ஷ','स':'ஸ','ह':'ஹ','ळ':'ள',
+      '०':'௦','१':'௧','२':'௨','३':'௩','४':'௪','५':'௫','६':'௬','७':'௭','८':'௮','९':'௯'
+    };
+
+    function translit(text, script) {
+      if (script === 'devanagari' || !SCRIPT_OFFSETS[script]) return text;
+      if (script === 'tamil') return [...text].map(c => TAMIL_MAP[c] || c).join('');
+      const off = SCRIPT_OFFSETS[script] - 0x0900;
+      return [...text].map(c => {
+        const cp = c.codePointAt(0);
+        return ((cp >= 0x0901 && cp <= 0x0963) || (cp >= 0x0966 && cp <= 0x096F)) ? String.fromCodePoint(cp + off) : c;
+      }).join('');
+    }
+
+    const state = {
+      padaIdx: 0,
+      script: 'devanagari',
+      langCode: 'en',
+      tanpuraOn: false,
+      audioCtx: null,
+      masterGain: null,
+      analyser: null,
+      oscs: [],
+      rafId: null,
+      modalSutra: null,
+      trCache: {}
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._tid);
+      t._tid = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Copied to clipboard'); } catch (e) {}
+      ta.remove();
+    }
+
+    // Tanpura Web Audio Synthesizer + Canvas Waveform
+    function startTanpura() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) { showToast('Web Audio not supported'); return; }
+      if (!state.audioCtx) state.audioCtx = new Ctx();
+      if (state.audioCtx.state === 'suspended') state.audioCtx.resume();
+      stopTanpuraNodes();
+      const base = parseFloat(document.getElementById('shruti-select').value) || 138.59;
+      const vol = parseFloat(document.getElementById('tanpura-vol').value) || 0.14;
+      const gain = state.audioCtx.createGain();
+      gain.gain.setValueAtTime(vol, state.audioCtx.currentTime);
+      const analyser = state.audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      const filter = state.audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 920;
+      gain.connect(filter);
+      filter.connect(analyser);
+      analyser.connect(state.audioCtx.destination);
+      const ratios = [0.75, 1.0, 1.002, 1.5, 2.0];
+      state.oscs = ratios.map((r, i) => {
+        const osc = state.audioCtx.createOscillator();
+        const g = state.audioCtx.createGain();
+        osc.type = i % 2 === 0 ? 'sawtooth' : 'triangle';
+        osc.frequency.value = base * r;
+        g.gain.value = i === 1 ? 0.28 : 0.14;
+        osc.connect(g);
+        g.connect(gain);
+        osc.start();
+        return osc;
+      });
+      state.masterGain = gain;
+      state.analyser = analyser;
+      state.tanpuraOn = true;
+      updateTanpuraUI();
+      drawWave();
+    }
+
+    function stopTanpuraNodes() {
+      state.oscs.forEach(o => { try { o.stop(); o.disconnect(); } catch (e) {} });
+      state.oscs = [];
+      if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = null; }
+    }
+
+    function stopTanpura() {
+      stopTanpuraNodes();
+      state.tanpuraOn = false;
+      updateTanpuraUI();
+      drawIdleWave();
+    }
+
+    function toggleTanpura() {
+      if (state.tanpuraOn) stopTanpura(); else startTanpura();
+    }
+
+    function updateTanpuraUI() {
+      const label = state.tanpuraOn ? '■ Stop Tanpura' : '♫ Start Sacred Tanpura';
+      document.getElementById('hero-tanpura-btn').textContent = label;
+      document.getElementById('tanpura-toggle').textContent = state.tanpuraOn ? '■ Stop Tanpura' : '♫ Start Tanpura';
+      document.getElementById('tanpura-status').textContent = state.tanpuraOn ? 'Resonating' : 'Off';
+    }
+
+    function drawIdleWave() {
+      const cv = document.getElementById('wave-canvas');
+      const ctx = cv.getContext('2d');
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.strokeStyle = 'rgba(240,213,160,0.42)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, cv.height / 2);
+      ctx.lineTo(cv.width, cv.height / 2);
+      ctx.stroke();
+    }
+
+    function drawWave() {
+      if (!state.tanpuraOn || !state.analyser) return;
+      const cv = document.getElementById('wave-canvas');
+      const ctx = cv.getContext('2d');
+      const data = new Uint8Array(state.analyser.frequencyBinCount);
+      state.analyser.getByteTimeDomainData(data);
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.strokeStyle = '#f1dfb6';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      const slice = cv.width / data.length;
+      for (let i = 0; i < data.length; i++) {
+        const y = (data[i] / 128.0) * (cv.height / 2);
+        if (i === 0) ctx.moveTo(0, y); else ctx.lineTo(i * slice, y);
+      }
+      ctx.stroke();
+      state.rafId = requestAnimationFrame(drawWave);
+    }
+
+    // Speech Recitation
+    function speakText(text, langCode, cardEl) {
+      if (!('speechSynthesis' in window)) { showToast('Speech synthesis unavailable'); return; }
+      window.speechSynthesis.cancel();
+      document.querySelectorAll('.sutra-card.speaking').forEach(el => el.classList.remove('speaking'));
+      const u = new SpeechSynthesisUtterance(text);
+      const langObj = CRUX_DATA.languages.find(l => l.code === langCode);
+      u.lang = langObj ? langObj.voice : (langCode || 'hi-IN');
+      u.rate = 0.88;
+      if (cardEl) {
+        cardEl.classList.add('speaking');
+        u.onend = () => cardEl.classList.remove('speaking');
+      }
+      window.speechSynthesis.speak(u);
+    }
+
+    async function liveTranslate(text, targetLang) {
+      if (targetLang === 'en') return text;
+      const key = targetLang + '::' + text;
+      if (state.trCache[key]) return state.trCache[key];
+      try {
+        const res = await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=' + encodeURIComponent(targetLang) + '&dt=t&q=' + encodeURIComponent(text));
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const out = (data[0] || []).map(x => x[0]).join('');
+        state.trCache[key] = out;
+        return out;
+      } catch (e) {
+        return '(Live translation requires internet access — English shown above)';
+      }
+    }
+
+    // Render Shelf
+    function renderShelf() {
+      const grid = document.getElementById('collection-grid');
+      grid.innerHTML = YOGA_DATA.sections.map((s, i) => `
+        <button type="button" class="collection-card ${i === state.padaIdx ? 'active' : ''}" data-pada="${i}">
+          <span class="folio" style="--cloth:${s.cloth};">${s.glyph}</span>
+          <span>
+            <span class="col-sa">${s.sa}</span>
+            <span class="col-title">Pada ${s.num}: ${s.title}</span>
+            <span class="col-meta">${s.count} sutras · ${s.range} · ${s.theme}</span>
+          </span>
+          <span class="col-arrow" aria-hidden="true">↗</span>
+        </button>
+      `).join('');
+      grid.querySelectorAll('.collection-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.padaIdx = parseInt(btn.dataset.pada, 10);
+          document.getElementById('pada-select').value = String(state.padaIdx);
+          renderShelf();
+          renderReader();
+          document.getElementById('reader').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    // Render Reader
+    function renderReader() {
+      const sec = YOGA_DATA.sections[state.padaIdx];
+      document.getElementById('reader-title').textContent = `Pada ${sec.num}: ${sec.title}`;
+      document.getElementById('reader-meta').textContent = `${sec.sa} · ${sec.count} sutras · ${sec.range}`;
+      document.getElementById('reader-crux').textContent = sec.crux;
+      const list = document.getElementById('sutra-list');
+      list.innerHTML = sec.m.map((m, idx) => `
+        <article class="sutra-card" id="ys-${m[0].replace('.', '-')}" data-idx="${idx}">
+          <div class="sutra-top">
+            <span class="sutra-ref">YS ${m[0]}</span>
+            <div class="sutra-actions">
+              <button type="button" class="btn-paper act-listen" data-idx="${idx}">🔊 Listen</button>
+              <button type="button" class="btn-paper act-tr" data-idx="${idx}">🌐 Translate</button>
+              <button type="button" class="btn-paper act-focus" data-idx="${idx}">◎ Focus</button>
+              <button type="button" class="btn-paper act-copy" data-idx="${idx}">Copy</button>
+            </div>
+          </div>
+          <p class="sutra-dev">${translit(m[1], state.script)}</p>
+          <p class="sutra-iast">${m[2]}</p>
+          <p class="sutra-en">${m[3]}</p>
+          <div class="sutra-tr" id="tr-${idx}"></div>
+        </article>
+      `).join('');
+
+      list.querySelectorAll('.act-listen').forEach(b => b.addEventListener('click', () => {
+        const m = sec.m[parseInt(b.dataset.idx, 10)];
+        speakText(m[1] + '। ' + m[3], 'hi-IN', b.closest('.sutra-card'));
+      }));
+      list.querySelectorAll('.act-tr').forEach(b => b.addEventListener('click', async () => {
+        const idx = parseInt(b.dataset.idx, 10);
+        const m = sec.m[idx];
+        const box = document.getElementById('tr-' + idx);
+        const langObj = CRUX_DATA.languages.find(l => l.code === state.langCode) || CRUX_DATA.languages[0];
+        box.textContent = 'Translating to ' + langObj.name + '...';
+        box.classList.add('visible');
+        const tr = await liveTranslate(m[3], state.langCode);
+        box.innerHTML = `<strong>${langObj.native}:</strong> ${tr}`;
+      }));
+      list.querySelectorAll('.act-focus').forEach(b => b.addEventListener('click', () => {
+        const m = sec.m[parseInt(b.dataset.idx, 10)];
+        openFocusModal(m);
+      }));
+      list.querySelectorAll('.act-copy').forEach(b => b.addEventListener('click', () => {
+        const m = sec.m[parseInt(b.dataset.idx, 10)];
+        copyText(`Patanjali Yoga Sutra ${m[0]}
+${translit(m[1], state.script)}
+${m[2]}
+${m[3]}`);
+      }));
+    }
+
+    function openFocusModal(m) {
+      state.modalSutra = m;
+      document.getElementById('modal-ref').textContent = 'YS ' + m[0];
+      document.getElementById('modal-dev').textContent = translit(m[1], state.script);
+      document.getElementById('modal-iast').textContent = m[2];
+      document.getElementById('modal-en').textContent = m[3];
+      document.getElementById('focus-modal').classList.add('open');
+    }
+
+    function renderCrux() {
+      const langObj = CRUX_DATA.languages.find(l => l.code === state.langCode) || CRUX_DATA.languages[0];
+      document.getElementById('crux-lang-badge').textContent = `${langObj.name} · ${langObj.native} (${langObj.group})`;
+      document.getElementById('crux-essence').textContent = langObj.essence;
+    }
+
+    function renderLimbs() {
+      document.getElementById('limbs-grid').innerHTML = CRUX_DATA.ashtanga_yoga.map(l => `
+        <div class="limb-card">
+          <div class="limb-num">Limb ${l.num} · YS ${l.ref}</div>
+          <div class="limb-title">${l.name}<span class="limb-sa">${l.sa}</span></div>
+          <p class="limb-desc">${l.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function findSutra(ref) {
+      const clean = ref.trim().toLowerCase().replace(/^ys[:\s]*/, '');
+      for (let pi = 0; pi < YOGA_DATA.sections.length; pi++) {
+        const sec = YOGA_DATA.sections[pi];
+        const m = sec.m.find(x => x[0].toLowerCase() === clean);
+        if (m) return { pi, sec, m };
+      }
+      return null;
+    }
+
+    function runPlayground(ref) {
+      const hit = findSutra(ref);
+      const out = document.getElementById('pg-out');
+      if (!hit) {
+        out.textContent = JSON.stringify({ error: `Sutra '${ref}' not found. Try 1.2, 2.29, 2.46, 3.1, or 4.34.` }, null, 2);
+        return;
+      }
+      out.textContent = JSON.stringify({
+        pada: `${hit.sec.num}. ${hit.sec.title} (${hit.sec.sa})`,
+        ref: hit.m[0],
+        devanagari: hit.m[1],
+        active_script: translit(hit.m[1], state.script),
+        iast: hit.m[2],
+        english: hit.m[3]
+      }, null, 2);
+    }
+
+    function runSearch() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const box = document.getElementById('search-results');
+      if (!q) { box.innerHTML = ''; return; }
+      const hits = [];
+      YOGA_DATA.sections.forEach((sec, pi) => {
+        sec.m.forEach(m => {
+          if (m.some(f => String(f).toLowerCase().includes(q))) hits.push({ pi, sec, m });
+        });
+      });
+      if (!hits.length) {
+        box.innerHTML = `<p style="color:var(--muted);">No Yoga Sutras matched "${q}".</p>`;
+        return;
+      }
+      box.innerHTML = hits.slice(0, 24).map(h => `
+        <button type="button" class="hit-card" data-pi="${h.pi}" data-ref="${h.m[0]}">
+          <span class="sutra-ref">YS ${h.m[0]} · ${h.sec.title}</span>
+          <p style="font-family:var(--deva);font-size:18px;margin:8px 0 4px;">${translit(h.m[1], state.script)}</p>
+          <p style="font-size:13.5px;color:var(--muted);margin:0;">${h.m[3]}</p>
+        </button>
+      `).join('');
+      box.querySelectorAll('.hit-card').forEach(btn => btn.addEventListener('click', () => {
+        state.padaIdx = parseInt(btn.dataset.pi, 10);
+        document.getElementById('pada-select').value = String(state.padaIdx);
+        renderShelf();
+        renderReader();
+        const el = document.getElementById('ys-' + btn.dataset.ref.replace('.', '-'));
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }));
+    }
+
+    // Init
+    function init() {
+      const langSel = document.getElementById('global-lang');
+      langSel.innerHTML = CRUX_DATA.languages.map(l => `<option value="${l.code}">${l.name} (${l.native})</option>`).join('');
+      langSel.addEventListener('change', () => { state.langCode = langSel.value; renderCrux(); });
+
+      const padaSel = document.getElementById('pada-select');
+      padaSel.innerHTML = YOGA_DATA.sections.map((s, i) => `<option value="${i}">Pada ${s.num}: ${s.title} (${s.count})</option>`).join('');
+      padaSel.addEventListener('change', () => { state.padaIdx = parseInt(padaSel.value, 10); renderShelf(); renderReader(); });
+
+      document.getElementById('script-select').addEventListener('change', e => {
+        state.script = e.target.value;
+        renderReader();
+        runPlayground(document.getElementById('pg-ref').value);
+      });
+
+      document.getElementById('font-slider').addEventListener('input', e => {
+        document.documentElement.style.setProperty('--sutra-scale', e.target.value);
+      });
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        document.getElementById('theme-toggle').textContent = document.body.classList.contains('dark') ? 'Light' : 'Dark';
+      });
+
+      document.getElementById('hero-tanpura-btn').addEventListener('click', toggleTanpura);
+      document.getElementById('tanpura-toggle').addEventListener('click', toggleTanpura);
+      document.getElementById('shruti-select').addEventListener('change', () => { if (state.tanpuraOn) startTanpura(); });
+      document.getElementById('tanpura-vol').addEventListener('input', e => {
+        if (state.masterGain && state.audioCtx) state.masterGain.gain.setValueAtTime(parseFloat(e.target.value), state.audioCtx.currentTime);
+      });
+
+      document.getElementById('read-pada-btn').addEventListener('click', () => {
+        const sec = YOGA_DATA.sections[state.padaIdx];
+        const sample = sec.m.slice(0, 8).map(m => m[1] + '। ' + m[3]).join(' ');
+        speakText(sample, 'hi-IN');
+        showToast(`Reciting ${sec.title}`);
+      });
+      document.getElementById('stop-speech-btn').addEventListener('click', () => {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        document.querySelectorAll('.sutra-card.speaking').forEach(el => el.classList.remove('speaking'));
+      });
+
+      document.getElementById('jump-btn').addEventListener('click', () => {
+        const hit = findSutra(document.getElementById('sutra-jump').value);
+        if (!hit) { showToast('Sutra not found (try 1.2, 2.46, 3.1, 4.34)'); return; }
+        state.padaIdx = hit.pi;
+        padaSel.value = String(hit.pi);
+        renderShelf();
+        renderReader();
+        const el = document.getElementById('ys-' + hit.m[0].replace('.', '-'));
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      document.getElementById('translate-pada-btn').addEventListener('click', async () => {
+        const sec = YOGA_DATA.sections[state.padaIdx];
+        const langObj = CRUX_DATA.languages.find(l => l.code === state.langCode) || CRUX_DATA.languages[0];
+        showToast(`Translating first 6 sutras to ${langObj.name}...`);
+        for (let i = 0; i < Math.min(6, sec.m.length); i++) {
+          const box = document.getElementById('tr-' + i);
+          box.classList.add('visible');
+          const tr = await liveTranslate(sec.m[i][3], state.langCode);
+          box.innerHTML = `<strong>${langObj.native}:</strong> ${tr}`;
+        }
+      });
+
+      document.getElementById('speak-crux-btn').addEventListener('click', () => {
+        const langObj = CRUX_DATA.languages.find(l => l.code === state.langCode) || CRUX_DATA.languages[0];
+        speakText(langObj.essence, langObj.code);
+      });
+
+      document.getElementById('pg-run').addEventListener('click', () => runPlayground(document.getElementById('pg-ref').value));
+      document.getElementById('pg-rand').addEventListener('click', () => {
+        const sec = YOGA_DATA.sections[Math.floor(Math.random() * YOGA_DATA.sections.length)];
+        const m = sec.m[Math.floor(Math.random() * sec.m.length)];
+        document.getElementById('pg-ref').value = m[0];
+        runPlayground(m[0]);
+      });
+
+      document.getElementById('search-btn').addEventListener('click', runSearch);
+      document.getElementById('search-input').addEventListener('keydown', e => { if (e.key === 'Enter') runSearch(); });
+
+      document.getElementById('modal-close').addEventListener('click', () => document.getElementById('focus-modal').classList.remove('open'));
+      document.getElementById('focus-modal').addEventListener('click', e => { if (e.target.id === 'focus-modal') e.target.classList.remove('open'); });
+      document.getElementById('modal-listen').addEventListener('click', () => {
+        if (state.modalSutra) speakText(state.modalSutra[1] + '। ' + state.modalSutra[3], 'hi-IN');
+      });
+      document.getElementById('modal-tanpura').addEventListener('click', toggleTanpura);
+
+      renderShelf();
+      renderReader();
+      renderCrux();
+      renderLimbs();
+      runPlayground('1.2');
+      drawIdleWave();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
