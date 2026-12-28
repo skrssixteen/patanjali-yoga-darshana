@@ -1,0 +1,350 @@
+{
+  "title": "Crux of Patanjali Yoga Darshana (पातञ्जलयोगदर्शनम्)",
+  "total_sutras": 195,
+  "padas": [
+    {
+      "num": 1,
+      "title": "Samadhi Pada",
+      "sa": "समाधिपादः",
+      "count": 51,
+      "crux": "Defines Yoga as the stilling of mind-fluctuations (chitta-vritti-nirodha), achieved through sustained practice (abhyasa) and dispassion (vairagya), and maps the progressive stages of meditative absorption (samadhi) and devotion to Ishvara (Om)."
+    },
+    {
+      "num": 2,
+      "title": "Sadhana Pada",
+      "sa": "साधनपादः",
+      "count": 55,
+      "crux": "Introduces Kriya Yoga (tapas, svadhyaya, Ishvara-pranidhana), diagnoses the five afflictions (kleshas: avidya, asmita, raga, dvesha, abhinivesha), and lays out the first five limbs of Ashtanga Yoga: Yama, Niyama, Asana, Pranayama, and Pratyahara."
+    },
+    {
+      "num": 3,
+      "title": "Vibhuti Pada",
+      "sa": "विभूतिपादः",
+      "count": 55,
+      "crux": "Presents the three inner limbs — Dharana (concentration), Dhyana (meditation), and Samadhi (absorption) — united as Samyama, explores the subtle powers (vibhutis) arising from deep mastery, and warns that non-attachment even to powers leads to liberation."
+    },
+    {
+      "num": 4,
+      "title": "Kaivalya Pada",
+      "sa": "कैवल्यपादः",
+      "count": 34,
+      "crux": "Examines karma, latent impressions (vasanas), the distinction between the ever-changing mind (chitta) and the unchanging witness (Purusha), culminating in Dharma-Megha Samadhi and Kaivalya — consciousness established in its own pure nature."
+    }
+  ],
+  "ashtanga_yoga": [
+    {
+      "num": 1,
+      "name": "Yama",
+      "sa": "यम",
+      "ref": "2.30",
+      "desc": "Five universal ethical restraints: Ahimsa, Satya, Asteya, Brahmacharya, Aparigraha."
+    },
+    {
+      "num": 2,
+      "name": "Niyama",
+      "sa": "नियम",
+      "ref": "2.32",
+      "desc": "Five personal observances: Shaucha, Santosha, Tapas, Svadhyaya, Ishvara Pranidhana."
+    },
+    {
+      "num": 3,
+      "name": "Asana",
+      "sa": "आसन",
+      "ref": "2.46",
+      "desc": "Steady and comfortable posture (Sthira-sukham asanam)."
+    },
+    {
+      "num": 4,
+      "name": "Pranayama",
+      "sa": "प्राणायाम",
+      "ref": "2.49",
+      "desc": "Refinement and regulation of vital breath (inhalation, exhalation, retention)."
+    },
+    {
+      "num": 5,
+      "name": "Pratyahara",
+      "sa": "प्रत्याहार",
+      "ref": "2.54",
+      "desc": "Inward withdrawal of the senses from external objects toward the calm mind."
+    },
+    {
+      "num": 6,
+      "name": "Dharana",
+      "sa": "धारणा",
+      "ref": "3.1",
+      "desc": "Binding and steadying attention on a single chosen point of focus."
+    },
+    {
+      "num": 7,
+      "name": "Dhyana",
+      "sa": "ध्यान",
+      "ref": "3.2",
+      "desc": "Unbroken, effortless flow of awareness toward the object of contemplation."
+    },
+    {
+      "num": 8,
+      "name": "Samadhi",
+      "sa": "समाधि",
+      "ref": "3.3",
+      "desc": "Meditative absorption where only the essence of the object shines forth."
+    }
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "name": "English",
+      "native": "English",
+      "group": "World",
+      "voice": "en-US",
+      "essence": "Yoga is the stilling of the fluctuations of the mind (Chitta Vritti Nirodha) through steady practice (Abhyasa) and dispassion (Vairagya). Through the Eight Limbs (Ashtanga Yoga) and discernment between the Seer (Purusha) and Nature (Prakriti), consciousness rests in absolute freedom (Kaivalya)."
+    },
+    {
+      "code": "hi",
+      "name": "Hindi",
+      "native": "हिन्दी",
+      "group": "Indian",
+      "voice": "hi-IN",
+      "essence": "योग चित्त की वृत्तियों का निरोध है, जो निरंतर अभ्यास और वैराग्य से सिद्ध होता है। अष्टांग योग के आठ अंगों तथा द्रष्टा (पुरुष) और दृश्य (प्रकृति) के विवेक से साधक कैवल्य (परम स्वतंत्रता) में प्रतिष्ठित होता है।"
+    },
+    {
+      "code": "sa",
+      "name": "Sanskrit",
+      "native": "संस्कृतम्",
+      "group": "Indian",
+      "voice": "sa-IN",
+      "essence": "योगश्चित्तवृत्तिनिरोधः अभ्यासवैराग्याभ्यां साध्यते। अष्टाङ्गयोगेन विवेकख्यात्या च द्रष्टा स्वरूपेऽवतिष्ठते, तदेव कैवल्यम्।"
+    },
+    {
+      "code": "bn",
+      "name": "Bengali",
+      "native": "বাংলা",
+      "group": "Indian",
+      "voice": "bn-IN",
+      "essence": "যোগ হলো চিত্তবৃত্তির নিরোধ, যা নিরন্তর অভ্যাস ও বৈরাগ্যের মাধ্যমে সাধিত হয়। অষ্টাঙ্গ যোগ ও পুরুষ-প্রকৃতির বিবেকজ্ঞানের মাধ্যমে চেতনা কৈবল্যে প্রতিষ্ঠিত হয়।"
+    },
+    {
+      "code": "mr",
+      "name": "Marathi",
+      "native": "मराठी",
+      "group": "Indian",
+      "voice": "mr-IN",
+      "essence": "योग म्हणजे चित्तवृत्तींचा निरोध, जो सतत अभ्यास आणि वैराग्याने साध्य होतो. अष्टांग योग आणि पुरुष-प्रकृती विवेकातून साधक कैवल्य अवस्थेस प्राप्त होतो."
+    },
+    {
+      "code": "te",
+      "name": "Telugu",
+      "native": "తెలుగు",
+      "group": "Indian",
+      "voice": "te-IN",
+      "essence": "యోగం అనగా చిత్తవృత్తుల నిరోధం; ఇది నిరంతర అభ్యాసం మరియు వైరాగ్యం ద్వారా సిద్ధిస్తుంది. అష్టాంగ యోగం మరియు వివేకఖ్యాతి ద్వారా ఆత్మ కైవల్యాన్ని పొందుతుంది."
+    },
+    {
+      "code": "ta",
+      "name": "Tamil",
+      "native": "தமிழ்",
+      "group": "Indian",
+      "voice": "ta-IN",
+      "essence": "யோகம் என்பது சித்தத்தின் அலைவுகளை அடக்குவது; இது தொடர்ந்த அப்பியாசம் மற்றும் வைராக்கியத்தால் கைகூடும். அஷ்டாங்க யோகத்தின் வழியே விழிப்புணர்வு கைவல்யம் எனும் முழு விடுதலையை அடைகிறது."
+    },
+    {
+      "code": "gu",
+      "name": "Gujarati",
+      "native": "ગુજરાતી",
+      "group": "Indian",
+      "voice": "gu-IN",
+      "essence": "યોગ એ ચિત્તવૃત્તિઓનો નિરોધ છે, જે સતત અભ્યાસ અને વૈરાગ્યથી સિદ્ધ થાય છે. અષ્ટાંગ યોગ અને વિવેકખ્યાતિ દ્વારા ચેતના કૈવલ્યમાં પ્રતિષ્ઠિત થાય છે."
+    },
+    {
+      "code": "ur",
+      "name": "Urdu",
+      "native": "اردو",
+      "group": "Indian",
+      "voice": "ur-PK",
+      "essence": "یوگا ذہن کی لہروں کو پرسکون کرنے کا نام ہے، جو مسلسل مشق (ابھیاس) اور بے نیازی (ویراگیہ) سے حاصل ہوتا ہے۔ اشٹانگ یوگا کے آٹھ اصولوں سے شعور مکمل آزادی (کیولیہ) کو پاتا ہے۔"
+    },
+    {
+      "code": "kn",
+      "name": "Kannada",
+      "native": "ಕನ್ನಡ",
+      "group": "Indian",
+      "voice": "kn-IN",
+      "essence": "ಯೋಗವು ಚಿತ್ತವೃತ್ತಿಗಳ ನಿರೋಧವಾಗಿದೆ; ಇದು ನಿರಂತರ ಅಭ್ಯಾಸ ಮತ್ತು ವೈರಾಗ್ಯದಿಂದ ಸಿದ್ಧಿಸುತ್ತದೆ. ಅಷ್ಟಾಂಗ ಯೋಗ ಮತ್ತು ವಿವೇಕಖ್ಯಾತಿಯ ಮೂಲಕ ಚೇತನವು ಕೈವಲ್ಯದಲ್ಲಿ ನೆಲೆಸುತ್ತದೆ."
+    },
+    {
+      "code": "or",
+      "name": "Odia",
+      "native": "ଓଡ଼ିଆ",
+      "group": "Indian",
+      "voice": "or-IN",
+      "essence": "ଯୋଗ ହେଉଛି ଚିତ୍ତବୃତ୍ତିର ନିରୋଧ, ଯାହା ନିରନ୍ତର ଅଭ୍ୟାସ ଓ ବୈରାଗ୍ୟ ଦ୍ୱାରା ସିଦ୍ଧ ହୁଏ। ଅଷ୍ଟାଙ୍ଗ ଯୋଗ ଓ ବିବେକଜ୍ଞାନ ଦ୍ୱାରା ଚେତନା କୈବଲ୍ୟ ପ୍ରାପ୍ତ କରେ।"
+    },
+    {
+      "code": "ml",
+      "name": "Malayalam",
+      "native": "മലയാളം",
+      "group": "Indian",
+      "voice": "ml-IN",
+      "essence": "യോഗം എന്നത് ചിത്തവൃത്തികളുടെ നിരോധമാണ്; നിരന്തരമായ അഭ്യാസത്തിലൂടെയും വൈരാഗ്യത്തിലൂടെയും അത് സിദ്ധിക്കുന്നു. അഷ്ടാംഗയോഗത്തിലൂടെ ബോധം കൈവല്യമെന്ന പരമസ്വാതന്ത്ര്യത്തിൽ നിലകൊള്ളുന്നു."
+    },
+    {
+      "code": "pa",
+      "name": "Punjabi",
+      "native": "ਪੰਜਾਬੀ",
+      "group": "Indian",
+      "voice": "pa-IN",
+      "essence": "ਯੋਗ ਚਿੱਤ ਦੀਆਂ ਬਿਰਤੀਆਂ ਦਾ ਨਿਰੋਧ ਹੈ, ਜੋ ਨਿਰੰਤਰ ਅਭਿਆਸ ਅਤੇ ਵੈਰਾਗ ਨਾਲ ਸਿੱਧ ਹੁੰਦਾ ਹੈ। ਅਸ਼ਟਾਂਗ ਯੋਗ ਅਤੇ ਵਿਵੇਕ ਗਿਆਨ ਰਾਹੀਂ ਚੇਤਨਾ ਕੈਵਲਯ ਵਿੱਚ ਟਿਕਦੀ ਹੈ।"
+    },
+    {
+      "code": "as",
+      "name": "Assamese",
+      "native": "অসমীয়া",
+      "group": "Indian",
+      "voice": "as-IN",
+      "essence": "যোগ হৈছে চিত্তবৃত্তিৰ নিৰোধ, যি নিৰন্তৰ অভ্যাস আৰু বৈৰাগ্যৰ দ্বাৰা সিদ্ধ হয়। অষ্টাংগ যোগ আৰু বিবেকজ্ঞানৰ দ্বাৰা চেতনা কৈৱল্যত প্ৰতিষ্ঠিত হয়।"
+    },
+    {
+      "code": "mai",
+      "name": "Maithili",
+      "native": "मैथिली",
+      "group": "Indian",
+      "voice": "hi-IN",
+      "essence": "योग चित्तवृत्तिक निरोध थिक, जे निरंतर अभ्यास आ वैराग्य सँ सिद्ध होइत अछि। अष्टांग योग आ विवेकज्ञान सँ साधक कैवल्य मे प्रतिष्ठित होइत छथि।"
+    },
+    {
+      "code": "sat",
+      "name": "Santali",
+      "native": "ᱥᱟᱱᱛᱟᱲᱤ",
+      "group": "Indian",
+      "voice": "en-IN",
+      "essence": "ᱡᱳᱜᱽ ᱫᱚ ᱢᱚᱱᱮ ᱨᱮᱱᱟᱜ ᱪᱟᱹᱞ ᱛᱷᱤᱨ ᱫᱚᱦᱚᱭ ᱠᱟᱱᱟ, ᱡᱟᱦᱟᱸ ᱫᱚ ᱞᱮᱛᱟᱲ ᱟᱵᱷᱭᱟᱥ ᱟᱨ ᱵᱟᱹᱭᱨᱟᱜᱽ ᱛᱮ ᱧᱟᱢᱚᱜᱼᱟ᱾ ᱟᱥᱴᱟᱝ ᱡᱳᱜᱽ ᱛᱮ ᱡᱤᱣᱤ ᱯᱩᱨᱟᱹ ᱯᱷᱩᱨᱜᱟᱹᱞ (ᱠᱟᱹᱭᱵᱟᱹᱞᱭᱟ) ᱮ ᱧᱟᱢᱟ᱾"
+    },
+    {
+      "code": "ks",
+      "name": "Kashmiri",
+      "native": "कॉशुर / کٲشُر",
+      "group": "Indian",
+      "voice": "ur-IN",
+      "essence": "یوگ چھُ چتھ ورتی ہنٛد نرودھ، یُس لگاتار ابھیاس تہٕ ویراگیہ سۭتؠ حٲصل گژھان چھُ۔ اشٹانگ یوگ سۭتؠ شعور کیولیہ حٲصل کران چھُ۔"
+    },
+    {
+      "code": "ne",
+      "name": "Nepali",
+      "native": "नेपाली",
+      "group": "Indian",
+      "voice": "ne-NP",
+      "essence": "योग चित्तका वृत्तिहरूको निरोध हो, जुन निरन्तर अभ्यास र वैराग्यबाट सिद्ध हुन्छ। अष्टाङ्ग योग र विवेकख्यातिद्वारा चेतना कैवल्यमा प्रतिष्ठित हुन्छ।"
+    },
+    {
+      "code": "sd",
+      "name": "Sindhi",
+      "native": "سنڌي / सिन्धी",
+      "group": "Indian",
+      "voice": "sd-IN",
+      "essence": "يوگ من جي لهرن کي خاموش ڪرڻ آهي، جيڪو مسلسل مشق ۽ بي نيازيءَ سان حاصل ٿئي ٿو. اشٽانگ يوگ ذريعي روح ڪيوليه (مڪمل آزادي) ۾ قائم ٿئي ٿو."
+    },
+    {
+      "code": "kok",
+      "name": "Konkani",
+      "native": "कोंकणी",
+      "group": "Indian",
+      "voice": "mr-IN",
+      "essence": "योग म्हळ्यार चित्तवृत्तींचो निरोध, जो सतत अभ्यास आनी वैराग्यान सिद्ध जाता. अष्टांग योग आनी विवेकज्ञानान चेतना कैवल्य स्थितीक पावता."
+    },
+    {
+      "code": "doi",
+      "name": "Dogri",
+      "native": "डोगरी",
+      "group": "Indian",
+      "voice": "hi-IN",
+      "essence": "योग चित्त दियां वृत्तियां दा निरोध ऐ, जेह्ड़ा लगातार अभ्यास ते वैराग्य कन्नै सिद्ध होंदा ऐ। अष्टांग योग कन्नै साधक कैवल्य च प्रतिष्ठित होंदा ऐ।"
+    },
+    {
+      "code": "mni",
+      "name": "Manipuri",
+      "native": "ꯃꯩꯇꯩꯂꯣꯟ",
+      "group": "Indian",
+      "voice": "en-IN",
+      "essence": "ꯌꯣꯒꯥ ꯍꯥꯏꯕꯁꯤ ꯋꯥꯈꯜꯒꯤ ꯂꯦꯞꯇꯕꯥ ꯈꯣꯡꯆꯠꯁꯤꯡ ꯊꯤꯡꯕꯅꯤ, ꯃꯁꯤ ꯂꯦꯞꯇꯅꯥ ꯇꯝꯕꯥ ꯑꯃꯁꯨꯡ ꯊꯥꯗꯣꯛꯄꯅꯥ ꯐꯪꯏ. ꯑꯁ꯭ꯇꯥꯡꯒꯥ ꯌꯣꯒꯥꯅꯥ ꯀꯩꯕꯜꯌꯥ ꯐꯪꯍꯜꯂꯤ."
+    },
+    {
+      "code": "brx",
+      "name": "Bodo",
+      "native": "बर'",
+      "group": "Indian",
+      "voice": "hi-IN",
+      "essence": "यगआ गोसोनि सोलायनायखौ थाथ'होनाय, जायखौ नांथाबनाय अभ्यास आरो बैराग्यजों मोननो हायो। अष्टांग यगजों जीवा कैवल्य (उदांस्रि) मोनो।"
+    },
+    {
+      "code": "es",
+      "name": "Spanish",
+      "native": "Español",
+      "group": "World",
+      "voice": "es-ES",
+      "essence": "El Yoga es el aquietamiento de las fluctuaciones de la mente (Chitta Vritti Nirodha) mediante la práctica constante (Abhyasa) y el desapego (Vairagya). A través de los Ocho Miembros (Ashtanga Yoga), la conciencia reposa en la libertad absoluta (Kaivalya)."
+    },
+    {
+      "code": "fr",
+      "name": "French",
+      "native": "Français",
+      "group": "World",
+      "voice": "fr-FR",
+      "essence": "Le Yoga est l'apaisement des fluctuations du mental (Chitta Vritti Nirodha) par la pratique constante (Abhyasa) et le détachement (Vairagya). Par les Huit Membres (Ashtanga Yoga), la conscience repose dans la liberté absolue (Kaivalya)."
+    },
+    {
+      "code": "de",
+      "name": "German",
+      "native": "Deutsch",
+      "group": "World",
+      "voice": "de-DE",
+      "essence": "Yoga ist das Zur-Ruhe-Bringen der Bewegungen des Geistes (Chitta Vritti Nirodha) durch beständige Übung (Abhyasa) und Gleichmut (Vairagya). Über den Achtgliedrigen Pfad (Ashtanga Yoga) ruht das Bewusstsein in vollkommener Freiheit (Kaivalya)."
+    },
+    {
+      "code": "ar",
+      "name": "Arabic",
+      "native": "العربية",
+      "group": "World",
+      "voice": "ar-SA",
+      "essence": "اليوغا هي تهدئة تقلبات الذهن من خلال الممارسة المستمرة والزهد. وعبر الأركان الثمانية (أشتانغا يوغا) والتمييز الصافي، يستقر الوعي في الحرية المطلقة (كايفاليا)."
+    },
+    {
+      "code": "zh-CN",
+      "name": "Chinese",
+      "native": "中文",
+      "group": "World",
+      "voice": "zh-CN",
+      "essence": "瑜伽是通过恒常修习（Abhyasa）与离欲（Vairagya）止息心念的波动（Chitta Vritti Nirodha）。借由八支瑜伽与纯觉观照，意识安住于究竟解脱（Kaivalya）。"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese",
+      "native": "日本語",
+      "group": "World",
+      "voice": "ja-JP",
+      "essence": "ヨーガとは、絶え間ない修習（アビヤーサ）と離欲（ヴァイラーギャ）によって心の作用を止滅すること（チッタ・ヴリッティ・ニローダ）である。八支則（アシュターンガ・ヨーガ）を通じて、意識は絶対の自由（カイヴァリヤ）に安住する。"
+    },
+    {
+      "code": "ru",
+      "name": "Russian",
+      "native": "Русский",
+      "group": "World",
+      "voice": "ru-RU",
+      "essence": "Йога — это прекращение колебаний ума (читта-вритти-ниродха) посредством постоянной практики (абхьяса) и бесстрастия (вайрагья). Через Восьмеричный путь (Аштанга-йогу) сознание утверждается в абсолютной свободе (Кайвалье)."
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese",
+      "native": "Português",
+      "group": "World",
+      "voice": "pt-BR",
+      "essence": "O Yoga é a cessação das flutuações da mente (Chitta Vritti Nirodha) por meio da prática constante (Abhyasa) e do desapego (Vairagya). Pelos Oito Membros (Ashtanga Yoga), a consciência repousa na liberdade absoluta (Kaivalya)."
+    },
+    {
+      "code": "id",
+      "name": "Indonesian",
+      "native": "Bahasa Indonesia",
+      "group": "World",
+      "voice": "id-ID",
+      "essence": "Yoga adalah penenangan gejolak pikiran (Chitta Vritti Nirodha) melalui latihan tekun (Abhyasa) dan ketidaklekatan (Vairagya). Melalui Delapan Anggota Yoga (Ashtanga Yoga), kesadaran bersemayam dalam kebebasan mutlak (Kaivalya)."
+    }
+  ]
+}
