@@ -1,0 +1,207 @@
+{
+  "specVersion": "0.91",
+  "host": "skrssixteen1.blogspot.com",
+  "entries": [
+    {
+      "identifier": "urn:air:skrssixteen1.blogspot.com:site:main",
+      "displayName": "Shubham Kumar Singh — Official Website & Archive",
+      "type": "application/ld+json",
+      "url": "https://skrssixteen1.blogspot.com/",
+      "representativeQueries": [
+        "Who is Shubham Kumar Singh skrssixteen?",
+        "Read essays on Vedas, Upanishads, and world philosophy",
+        "Find UPSC daily current affairs notes on skrssixteen1.blogspot.com"
+      ]
+    },
+    {
+      "identifier": "urn:air:skrssixteen1.blogspot.com:book:world-philosophy",
+      "displayName": "World Philosophy — Book by Shubham Kumar Singh",
+      "type": "application/ld+json",
+      "url": "https://a.co/d/0cfsGa6N",
+      "representativeQueries": [
+        "Where to buy World Philosophy by Shubham Kumar Singh?",
+        "World Philosophy book Amazon link"
+      ]
+    },
+    {
+      "identifier": "urn:air:skrssixteen1.blogspot.com:portal:vedic-granthalaya",
+      "displayName": "Vedic Granthalaya",
+      "type": "application/ld+json",
+      "url": "https://skrssixteen.github.io/vedic-granthalaya/",
+      "representativeQueries": [
+        "Browse the Vedic Granthalaya digital library",
+        "Free Vedic scriptures and study guides online"
+      ]
+    },
+    {
+      "identifier": "urn:air:skrssixteen1.blogspot.com:portal:vedas",
+      "displayName": "Vedas Digital Repository",
+      "type": "application/ld+json",
+      "url": "https://skrssixteen.github.io/vedas/",
+      "representativeQueries": [
+        "Read the four Vedas online",
+        "Vedas digital repository by skrssixteen"
+      ]
+    },
+    {
+      "identifier": "urn:air:skrssixteen1.blogspot.com:portal:upanishads",
+      "displayName": "Upanishads Study Portal",
+      "type": "application/ld+json",
+      "url": "https://skrssixteen.github.io/upanishads/",
+      "representativeQueries": [
+        "Study the principal Upanishads online",
+        "Upanishad commentaries and study guides"
+      ]
+    },
+    {
+      "identifier": "urn:air:skrssixteen1.blogspot.com:portal:bhagavad-gita",
+      "displayName": "Bhagavad Gita Portal",
+      "type": "application/ld+json",
+      "url": "https://skrssixteen.github.io/bhagavad-gita/",
+      "representativeQueries": [
+        "Read the Bhagavad Gita online",
+        "Structured Bhagavad Gita reading portal"
+      ]
+    },
+    {
+      "identifier": "urn:air:skrssixteen1.blogspot.com:portal:sacred-texts",
+      "displayName": "Sacred Texts Archive",
+      "type": "application/ld+json",
+      "url": "https://skrssixteen.github.io/sacred-texts/",
+      "representativeQueries": [
+        "Curated classical sacred texts archive",
+        "World sacred texts digital shelf"
+      ]
+    },
+    {
+      "identifier": "urn:air:skrssixteen1.blogspot.com:portal:all-samhita",
+      "displayName": "All Samhita Collection",
+      "type": "application/ld+json",
+      "url": "https://skrssixteen.github.io/all-samhita/",
+      "representativeQueries": [
+        "Classical Samhita compilations online",
+        "Browse All Samhita digital library"
+      ]
+    },
+    {
+      "identifier": "urn:air:skrssixteen1.blogspot.com:portal:all-smrti",
+      "displayName": "All Smrti Index",
+      "type": "application/ld+json",
+      "url": "https://skrssixteen.github.io/all-smrti/",
+      "representativeQueries": [
+        "Read classical Smrti texts on dharma and ethics",
+        "All Smrti digital reference index"
+      ]
+    },
+    {
+      "identifier": "urn:air:skrssixteen1.blogspot.com:portal:all-sutra",
+      "displayName": "All Sutra Collection",
+      "type": "application/ld+json",
+      "url": "https://skrssixteen.github.io/all-sutra/",
+      "representativeQueries": [
+        "Browse classical Sanskrit sutra collections",
+        "All Sutra aphoristic texts online"
+      ]
+    },
+    {
+      "identifier": "urn:air:skrssixteen1.blogspot.com:portal:all-darshana",
+      "displayName": "All Darshana — Indian Philosophy",
+      "type": "application/ld+json",
+      "url": "https://skrssixteen.github.io/all-darshana/",
+      "representativeQueries": [
+        "Overview of classical schools of Indian philosophy",
+        "Read Indian Darshana texts online"
+      ]
+    },
+    {
+      "identifier": "urn:air:skrssixteen1.blogspot.com:portal:indian-western-philosophy",
+      "displayName": "Indian & Western Philosophy Hub",
+      "type": "application/ld+json",
+      "url": "https://skrssixteen.github.io/indian-western-philosophy/",
+      "representativeQueries": [
+        "Compare Indian and Western philosophy",
+        "Comparative world philosophy study hub"
+      ]
+    },
+    {
+      "identifier": "urn:air:skrssixteen1.blogspot.com:portal:all-niti",
+      "displayName": "All Niti — Ethics & Statecraft",
+      "type": "application/ld+json",
+      "url": "https://skrssixteen.github.io/all-niti/",
+      "representativeQueries": [
+        "Read classical Niti shastras on ethics and statecraft",
+        "All Niti wisdom digital library"
+      ]
+    },
+    {
+      "identifier": "urn:air:skrssixteen1.blogspot.com:portal:bharatiya-vidhi-granthalaya",
+      "displayName": "Bharatiya Vidhi Granthalaya",
+      "type": "application/ld+json",
+      "url": "https://skrssixteen.github.io/bharatiya-vidhi-granthalaya/",
+      "representativeQueries": [
+        "Indian legal traditions and jurisprudence library",
+        "Bharatiya Vidhi Granthalaya digital portal"
+      ]
+    },
+    {
+      "identifier": "urn:air:skrssixteen1.blogspot.com:portal:patanjali-yoga-darshana",
+      "displayName": "Patanjali Yoga Darshana",
+      "type": "application/ld+json",
+      "url": "https://skrssixteen.github.io/patanjali-yoga-darshana/",
+      "representativeQueries": [
+        "Read Patanjali Yoga Sutras with commentary",
+        "Patanjali Yoga Darshana digital edition"
+      ]
+    },
+    {
+      "identifier": "urn:air:skrssixteen1.blogspot.com:portal:hatha-yoga-granthalaya",
+      "displayName": "Hatha Yoga Granthalaya",
+      "type": "application/ld+json",
+      "url": "https://skrssixteen.github.io/hatha-yoga-granthalaya/",
+      "representativeQueries": [
+        "Classical Hatha Yoga manuals and texts",
+        "Hatha Yoga Granthalaya digital library"
+      ]
+    },
+    {
+      "identifier": "urn:air:skrssixteen1.blogspot.com:portal:stred-yoga-site",
+      "displayName": "Stred Yoga Site",
+      "type": "application/ld+json",
+      "url": "https://skrssixteen.github.io/stred-yoga-site/",
+      "representativeQueries": [
+        "Interactive yoga practice and well-being portal",
+        "Visit Stred Yoga web app"
+      ]
+    },
+    {
+      "identifier": "urn:air:skrssixteen1.blogspot.com:portal:vishwa-vani",
+      "displayName": "Vishwa Vani — Great Quotes of the World",
+      "type": "application/ld+json",
+      "url": "https://skrssixteen.github.io/Vishwa-Vani-Great-Quotes-of-the-World/#top",
+      "representativeQueries": [
+        "Curated treasury of world quotes",
+        "Vishwa Vani great quotations archive"
+      ]
+    },
+    {
+      "identifier": "urn:air:skrssixteen1.blogspot.com:portal:sukhan-shayari",
+      "displayName": "Sukhan Shayari",
+      "type": "application/ld+json",
+      "url": "https://skrssixteen.github.io/sukhan-shayari/",
+      "representativeQueries": [
+        "Read Urdu and Hindi shayari and couplets",
+        "Sukhan Shayari poetry anthology"
+      ]
+    },
+    {
+      "identifier": "urn:air:skrssixteen1.blogspot.com:tool:vak-taranga",
+      "displayName": "Vak Taranga",
+      "type": "application/ld+json",
+      "url": "https://skrssixteen.github.io/vak-taranga/",
+      "representativeQueries": [
+        "Open Vak Taranga speech and voice-wave tool",
+        "skrssixteen web projects and tools"
+      ]
+    }
+  ]
+}
